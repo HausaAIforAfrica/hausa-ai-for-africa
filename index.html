@@ -1,1 +1,429 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3B1B08">
+<meta name="description" content="Hausa AI for Africa - Empowering African communities through artificial intelligence, education and opportunities.">
+<title>Hausa AI for Africa | AI for Every African</title>
+
+<style>
+:root {
+--brown:#3B1B08;
+--orange:#B5541C;
+--gold:#F2B544;
+--cream:#FFF8F0;
+--white:#FFFFFF;
+--text:#34271E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:var(--cream);
+color:var(--text);
+line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+header{
+background:var(--brown);
+color:white;
+padding:18px 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:sticky;
+top:0;
+z-index:100;
+}
+.logo{font-size:21px;font-weight:800}
+.logo span{color:var(--gold)}
+.logo small{
+display:block;
+font-size:10px;
+letter-spacing:5px;
+}
+nav{display:flex;align-items:center;gap:24px}
+nav a{font-size:14px;color:white}
+nav a:hover{color:var(--gold)}
+.menu{
+display:none;
+background:none;
+color:white;
+border:0;
+font-size:27px;
+}
+.btn{
+display:inline-block;
+padding:13px 23px;
+border-radius:7px;
+background:var(--orange);
+color:white;
+font-weight:bold;
+}
+.btn:hover{background:#8f3e13}
+.outline{
+border:1px solid var(--gold);
+padding:12px 22px;
+border-radius:7px;
+color:white;
+}
+.hero{
+background:linear-gradient(120deg,#301507,#65300f);
+color:white;
+padding:100px 7%;
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:45px;
+align-items:center;
+}
+.eyebrow{
+color:var(--gold);
+font-size:13px;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:18px;
+}
+.hero h1{
+font-size:clamp(38px,5vw,64px);
+line-height:1.13;
+margin-bottom:22px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+color:#ead9c8;
+font-size:17px;
+max-width:580px;
+margin-bottom:30px;
+}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{
+min-height:310px;
+border:1px solid #98602e;
+border-radius:22px;
+background:radial-gradient(circle,#85451c,#3B1B08);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:25px;
+}
+.hero-art .symbol{font-size:110px}
+.hero-art h2{color:var(--gold)}
+.hero-art p{font-size:12px;letter-spacing:3px;margin:8px}
+.section{padding:85px 7%}
+.heading{
+text-align:center;
+max-width:720px;
+margin:0 auto 45px;
+}
+.heading h2{
+font-size:35px;
+color:var(--brown);
+margin-bottom:12px;
+}
+.heading p{color:#75665a}
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+.card{
+background:white;
+padding:30px;
+border-radius:14px;
+border:1px solid #eee0d1;
+transition:.2s;
+}
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 30px #3b1b0812;
+}
+.card .icon{font-size:36px;margin-bottom:15px}
+.card h3{color:var(--brown);margin-bottom:10px}
+.card p{color:#75665a;font-size:14px}
+.about{
+background:#f1e5d7;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+.about h2{
+font-size:34px;
+color:var(--brown);
+margin-bottom:15px;
+}
+.about p{color:#665548;margin-bottom:18px}
+.mission{
+background:var(--brown);
+color:white;
+text-align:center;
+}
+.mission h2{color:var(--gold);font-size:34px}
+.mission p{max-width:700px;margin:15px auto}
+.values{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+.values span{
+border:1px solid #936039;
+padding:10px 20px;
+border-radius:30px;
+}
+.cta{text-align:center;background:white}
+.cta h2{
+font-size:35px;
+color:var(--brown);
+margin-bottom:15px;
+}
+.cta p{color:#75665a;margin-bottom:25px}
+footer{
+background:#291205;
+color:#ead9c8;
+padding:45px 7% 20px;
+}
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:30px;
+margin-bottom:30px;
+}
+footer h3{color:var(--gold);margin-bottom:12px}
+footer a{display:block;margin:8px 0;font-size:14px}
+.copyright{
+border-top:1px solid #674027;
+text-align:center;
+padding-top:20px;
+font-size:13px;
+}
+@media(max-width:850px){
+.hero,.about{grid-template-columns:1fr}
+.cards{grid-template-columns:repeat(2,1fr)}
+.menu{display:block}
+nav{
+display:none;
+position:absolute;
+top:75px;
+left:0;
+right:0;
+background:var(--brown);
+padding:25px;
+flex-direction:column;
+}
+nav.open{display:flex}
+}
+@media(max-width:560px){
+.cards{grid-template-columns:1fr}
+.hero{padding:70px 7%}
+.section{padding:60px 7%}
+.hero-art{min-height:220px}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="#home" class="logo">
+HAUSA <span>AI</span>
+<small>FOR AFRICA</small>
+</a>
+
+<button class="menu" onclick="toggleMenu()">☰</button>
+
+<nav id="navigation">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#solutions">Solutions</a>
+<a href="#mission">Our Mission</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div>
+<div class="eyebrow">ARTIFICIAL INTELLIGENCE FOR AFRICA</div>
+<h1>Empowering Africa Through <span>AI.</span></h1>
+<p>
+Making education, trusted information, business
+support and opportunities more accessible through
+Artificial Intelligence and African languages.
+</p>
+<div class="actions">
+<a href="#solutions" class="btn">Explore Our Solutions</a>
+<a href="#about" class="outline">Discover Our Mission</a>
+</div>
+</div>
+
+<div class="hero-art">
+<div class="symbol">🌍</div>
+<h2>AI for Every African</h2>
+<p>IN EVERY LANGUAGE</p>
+</div>
+</section>
+
+<section class="section" id="solutions">
+<div class="heading">
+<div class="eyebrow">OUR SOLUTIONS</div>
+<h2>Technology That Serves Humanity</h2>
+<p>
+Developing accessible AI solutions to address
+real challenges in African communities.
+</p>
+</div>
+
+<div class="cards">
+
+<article class="card">
+<div class="icon">🎓</div>
+<h3>AI Education Assistant</h3>
+<p>Supporting learners with accessible explanations,
+educational resources and learning guidance.</p>
+</article>
+
+<article class="card">
+<div class="icon">🗣️</div>
+<h3>Hausa AI Assistant</h3>
+<p>Making artificial intelligence more accessible
+through the Hausa language.</p>
+</article>
+
+<article class="card">
+<div class="icon">🌍</div>
+<h3>Community Information</h3>
+<p>Helping communities access useful and reliable
+public information.</p>
+</article>
+
+<article class="card">
+<div class="icon">💼</div>
+<h3>Small Business Assistant</h3>
+<p>Exploring practical AI solutions for small
+businesses and entrepreneurs.</p>
+</article>
+
+<article class="card">
+<div class="icon">🚀</div>
+<h3>Opportunities Hub</h3>
+<p>Helping people discover learning, training,
+career and funding opportunities.</p>
+</article>
+
+<article class="card">
+<div class="icon">🤝</div>
+<h3>Partnerships</h3>
+<p>Building connections with educators,
+innovators and community organizations.</p>
+</article>
+
+</div>
+</section>
+
+<section class="section about" id="about">
+<div>
+<div class="eyebrow">ABOUT OUR INITIATIVE</div>
+<h2>Building an Inclusive AI Future for Africa</h2>
+<p>
+Hausa AI for Africa is an early-stage social impact
+technology initiative focused on improving access
+to education, information and opportunities.
+</p>
+<p>
+Starting with Hausa, our long-term ambition is
+to embrace more African languages and communities.
+</p>
+<a href="#contact" class="btn">Connect With Us</a>
+</div>
+
+<div>
+<h2>Our Vision</h2>
+<p>
+To contribute to an inclusive African AI ecosystem
+that understands local languages and serves people.
+</p>
+<h2>Our Commitment</h2>
+<p>
+We are committed to honesty, responsible innovation,
+accessibility and meaningful community impact.
+</p>
+</div>
+</section>
+
+<section class="section mission" id="mission">
+<div class="eyebrow">OUR MISSION</div>
+<h2>AI for Every African, in Every Language.</h2>
+<p>
+To use Artificial Intelligence to make knowledge,
+education and opportunities more accessible to
+African communities.
+</p>
+<div class="values">
+<span>Honesty</span>
+<span>Trust</span>
+<span>Innovation</span>
+<span>Community Service</span>
+<span>Excellence</span>
+</div>
+</section>
+
+<section class="section cta" id="contact">
+<div class="eyebrow">CONNECT WITH US</div>
+<h2>Let's Build a Better Future Through AI.</h2>
+<p>
+We welcome conversations with innovators,
+educators and organizations.
+</p>
+<a class="btn" href="mailto:hausaai.forafrica@gmail.com">
+Contact Our Team
+</a>
+</section>
+
+</main>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>HAUSA AI FOR AFRICA</h3>
+<p>AI for Every African, in Every Language.</p>
+</div>
+
+<div>
+<h3>Explore</h3>
+<a href="#about">About Us</a>
+<a href="#solutions">Our Solutions</a>
+<a href="#mission">Our Mission</a>
+</div>
+
+<div>
+<h3>Contact</h3>
+<a href="mailto:hausaai.forafrica@gmail.com">
+Official Email
+</a>
+</div>
+</div>
+
+<div class="copyright">
+© 2026 Hausa AI for Africa. All rights reserved.
+<br>
+Early development – Prototype stage.
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("navigation").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
+
