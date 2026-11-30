@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hausa AI Assistant | Hausa AI for Africa</title>
+<style>
+:root {
+  --brown:#3B1B08;
+  --orange:#B5541C;
+  --gold:#F2B544;
+  --cream:#FFF8F0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--brown);
+}
+header {
+  background:var(--brown);
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+header h2 {margin:0;color:var(--gold)}
+header p {margin:8px 0 0;font-size:13px}
+main {
+  max-width:700px;
+  margin:25px auto;
+  padding:15px;
+}
+.welcome {
+  text-align:center;
+  padding:20px 10px;
+}
+.welcome h1 {font-size:27px}
+.welcome p {color:#755d4d;line-height:1.6}
+.chat {
+  background:white;
+  border:1px solid #ead8c5;
+  border-radius:15px;
+  padding:15px;
+  min-height:300px;
+}
+#messages {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.message {
+  padding:13px;
+  border-radius:12px;
+  max-width:90%;
+  line-height:1.5;
+  white-space:pre-wrap;
+}
+.bot {
+  background:#f4e9dc;
+  align-self:flex-start;
+}
+.user {
+  background:var(--brown);
+  color:white;
+  align-self:flex-end;
+}
+.controls {
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+}
+input {
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border:1px solid #cbb9a8;
+  border-radius:10px;
+  font-size:16px;
+}
+button {
+  border:0;
+  background:var(--orange);
+  color:white;
+  padding:13px 18px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+select {
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #cbb9a8;
+  background:white;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+  color:#755d4d;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>HAUSA AI FOR AFRICA</h2>
+<p>AI for Every African, in Every Language.</p>
+</header>
+
+<main>
+<section class="welcome">
+<h1>Hausa AI Assistant 🌍</h1>
+<p>Your intelligent assistant for education,
+information and business support.</p>
+<select id="language">
+<option value="Hausa">Hausa</option>
+<option value="English">English</option>
+</select>
+</section>
+
+<section class="chat">
+<div id="messages">
+<div class="message bot">
+Assalamu Alaikum! Barka da zuwa Hausa AI Assistant.
+
+Zan taimaka maka da ilimi, bayanai da kasuwanci.
+
+Me kake son sani?
+</div>
+</div>
+
+<div class="controls">
+<input id="question"
+placeholder="Rubuta tambayarka..."
+autocomplete="off">
+<button onclick="sendMessage()">Send</button>
+</div>
+</section>
+</main>
+
+<footer>
+HAUSA AI FOR AFRICA © 2026<br>
+Early Development – Prototype Stage
+</footer>
+
+<script>
+function sendMessage() {
+ const input = document.getElementById("question");
+ const messages = document.getElementById("messages");
+ const question = input.value.trim();
+
+ if (!question) return;
+
+ const user = document.createElement("div");
+ user.className = "message user";
+ user.textContent = question;
+ messages.appendChild(user);
+
+ const reply = document.createElement("div");
+ reply.className = "message bot";
+ reply.textContent =
+ "Na karɓi tambayarka. Wannan shi ne farkon tsarin Hausa AI Assistant. Za a haɗa shi da ainihin AI engine a mataki na gaba.";
+ messages.appendChild(reply);
+
+ input.value = "";
+ messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
