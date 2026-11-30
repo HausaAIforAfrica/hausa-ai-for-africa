@@ -5,147 +5,200 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hausa AI Assistant | Hausa AI for Africa</title>
+
 <style>
 :root {
-  --brown:#3B1B08;
-  --orange:#B5541C;
-  --gold:#F2B544;
-  --cream:#FFF8F0;
+  --brown: #3B1B08;
+  --orange: #B5541C;
+  --gold: #F2B544;
+  --cream: #FFF8F0;
 }
-* {box-sizing:border-box}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:var(--brown);
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--brown);
 }
+
 header {
-  background:var(--brown);
-  color:white;
-  padding:20px;
-  text-align:center;
+  background: var(--brown);
+  color: white;
+  padding: 20px;
+  text-align: center;
 }
-header h2 {margin:0;color:var(--gold)}
-header p {margin:8px 0 0;font-size:13px}
+
+header h2 {
+  margin: 0;
+  color: var(--gold);
+}
+
+header p {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
 main {
-  max-width:700px;
-  margin:25px auto;
-  padding:15px;
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 15px;
 }
+
 .welcome {
-  text-align:center;
-  padding:20px 10px;
+  text-align: center;
+  padding: 20px 10px;
 }
-.welcome h1 {font-size:27px}
-.welcome p {color:#755d4d;line-height:1.6}
+
+.welcome h1 {
+  font-size: 27px;
+}
+
+.welcome p {
+  color: #755d4d;
+  line-height: 1.6;
+}
+
 .chat {
-  background:white;
-  border:1px solid #ead8c5;
-  border-radius:15px;
-  padding:15px;
-  min-height:300px;
+  background: white;
+  border: 1px solid #ead8c5;
+  border-radius: 15px;
+  padding: 15px;
+  min-height: 300px;
 }
+
 #messages {
-  display:flex;
-  flex-direction:column;
-  gap:12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
 }
+
 .message {
-  padding:13px;
-  border-radius:12px;
-  max-width:90%;
-  line-height:1.5;
-  white-space:pre-wrap;
+  padding: 13px;
+  border-radius: 12px;
+  max-width: 90%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
+
 .bot {
-  background:#f4e9dc;
-  align-self:flex-start;
+  background: #f4e9dc;
+  align-self: flex-start;
 }
+
 .user {
-  background:var(--brown);
-  color:white;
-  align-self:flex-end;
+  background: var(--brown);
+  color: white;
+  align-self: flex-end;
 }
+
 .controls {
-  display:flex;
-  gap:8px;
-  margin-top:15px;
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
 }
+
 input {
-  flex:1;
-  min-width:0;
-  padding:14px;
-  border:1px solid #cbb9a8;
-  border-radius:10px;
-  font-size:16px;
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #cbb9a8;
+  border-radius: 10px;
+  font-size: 16px;
 }
+
 button {
-  border:0;
-  background:var(--orange);
-  color:white;
-  padding:13px 18px;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
+  border: 0;
+  background: var(--orange);
+  color: white;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
 }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 select {
-  padding:10px;
-  border-radius:8px;
-  border:1px solid #cbb9a8;
-  background:white;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #cbb9a8;
+  background: white;
 }
+
 footer {
-  text-align:center;
-  padding:25px;
-  font-size:12px;
-  color:#755d4d;
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: #755d4d;
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h2>HAUSA AI FOR AFRICA</h2>
-<p>AI for Every African, in Every Language.</p>
+  <h2>HAUSA AI FOR AFRICA</h2>
+  <p>AI for Every African, in Every Language.</p>
 </header>
 
 <main>
+
 <section class="welcome">
-<h1>Hausa AI Assistant 🌍</h1>
-<p>Your intelligent assistant for education,
-information and business support.</p>
-<select id="language">
-<option value="Hausa">Hausa</option>
-<option value="English">English</option>
-</select>
+  <h1>Hausa AI Assistant 🌍</h1>
+  <p>
+    Your intelligent assistant for education,
+    information and business support.
+  </p>
+
+  <select id="language">
+    <option value="Hausa">Hausa</option>
+    <option value="English">English</option>
+  </select>
 </section>
 
 <section class="chat">
-<div id="messages">
-<div class="message bot">
-Assalamu Alaikum! Barka da zuwa Hausa AI Assistant.
 
-Zan taimaka maka da ilimi, bayanai da kasuwanci.
+  <div id="messages">
+    <div class="message bot">
+      Assalamu Alaikum! Barka da zuwa Hausa AI Assistant.
 
-Me kake son sani?
-</div>
-</div>
+      Zan taimaka maka da ilimi, bayanai da kasuwanci.
 
-<div class="controls">
-<input id="question"
-placeholder="Rubuta tambayarka..."
-autocomplete="off">
-<button onclick="sendMessage()">Send</button>
-</div>
+      Me kake son sani?
+    </div>
+  </div>
+
+  <div class="controls">
+    <input
+      id="question"
+      placeholder="Rubuta tambayarka..."
+      autocomplete="off"
+    >
+
+    <button type="button" onclick="sendMessage()">
+      Send
+    </button>
+  </div>
+
 </section>
 </main>
 
 <footer>
-HAUSA AI FOR AFRICA © 2026<br>
-Early Development – Prototype Stage
+  HAUSA AI FOR AFRICA © 2026<br>
+  Early Development – Prototype Stage
 </footer>
 
-
+<script>
 async function sendMessage() {
   const input = document.getElementById("question");
   const messages = document.getElementById("messages");
@@ -169,6 +222,8 @@ async function sendMessage() {
   reply.textContent = "Ina tunani...";
   messages.appendChild(reply);
 
+  messages.scrollTop = messages.scrollHeight;
+
   try {
     const response = await fetch("/.netlify/functions/chat", {
       method: "POST",
@@ -187,12 +242,13 @@ async function sendMessage() {
       throw new Error(data.error || "AI connection failed.");
     }
 
-    reply.textContent = data.answer;
+    reply.textContent = data.answer || "Ba a samu amsa ba.";
 
   } catch (error) {
     reply.textContent =
       "An samu matsala wajen haɗawa da AI. Ka sake gwadawa.";
     console.error(error);
+
   } finally {
     button.disabled = false;
     button.textContent = "Send";
@@ -208,6 +264,7 @@ document.getElementById("question").addEventListener(
     }
   }
 );
+</script>
 
 </body>
 </html>
