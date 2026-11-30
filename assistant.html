@@ -145,29 +145,69 @@ HAUSA AI FOR AFRICA © 2026<br>
 Early Development – Prototype Stage
 </footer>
 
-<script>
-function sendMessage() {
- const input = document.getElementById("question");
- const messages = document.getElementById("messages");
- const question = input.value.trim();
 
- if (!question) return;
+async function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const button = document.querySelector(".controls button");
+  const question = input.value.trim();
+  const language = document.getElementById("language").value;
 
- const user = document.createElement("div");
- user.className = "message user";
- user.textContent = question;
- messages.appendChild(user);
+  if (!question) return;
 
- const reply = document.createElement("div");
- reply.className = "message bot";
- reply.textContent =
- "Na karɓi tambayarka. Wannan shi ne farkon tsarin Hausa AI Assistant. Za a haɗa shi da ainihin AI engine a mataki na gaba.";
- messages.appendChild(reply);
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = question;
+  messages.appendChild(user);
 
- input.value = "";
- messages.scrollTop = messages.scrollHeight;
+  input.value = "";
+  button.disabled = true;
+  button.textContent = "Thinking...";
+
+  const reply = document.createElement("div");
+  reply.className = "message bot";
+  reply.textContent = "Ina tunani...";
+  messages.appendChild(reply);
+
+  try {
+    const response = await fetch("/.netlify/functions/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: question,
+        language: language
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI connection failed.");
+    }
+
+    reply.textContent = data.answer;
+
+  } catch (error) {
+    reply.textContent =
+      "An samu matsala wajen haɗawa da AI. Ka sake gwadawa.";
+    console.error(error);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send";
+    messages.scrollTop = messages.scrollHeight;
+  }
 }
-</script>
+
+document.getElementById("question").addEventListener(
+  "keydown",
+  function(event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  }
+);
 
 </body>
 </html>
