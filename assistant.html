@@ -13,10 +13,7 @@
   --gold: #F2B544;
   --cream: #FFF8F0;
 }
-
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -28,38 +25,26 @@ body {
 header {
   background: var(--brown);
   color: white;
-  padding: 20px;
+  padding: 22px 15px;
   text-align: center;
 }
-
-header h2 {
-  margin: 0;
-  color: var(--gold);
-}
-
-header p {
-  margin: 8px 0 0;
-  font-size: 13px;
-}
+header h2 { margin: 0; color: var(--gold); }
+header p { margin: 8px 0 0; font-size: 13px; }
 
 main {
   max-width: 700px;
   margin: 25px auto;
   padding: 15px;
 }
+.welcome { text-align: center; padding: 15px 10px; }
+.welcome h1 { font-size: 27px; }
+.welcome p { color: #755d4d; line-height: 1.6; }
 
-.welcome {
-  text-align: center;
-  padding: 20px 10px;
-}
-
-.welcome h1 {
-  font-size: 27px;
-}
-
-.welcome p {
-  color: #755d4d;
-  line-height: 1.6;
+select {
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #cbb9a8;
+  background: white;
 }
 
 .chat {
@@ -67,14 +52,14 @@ main {
   border: 1px solid #ead8c5;
   border-radius: 15px;
   padding: 15px;
-  min-height: 300px;
 }
 
 #messages {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: 400px;
+  max-height: 420px;
+  min-height: 250px;
   overflow-y: auto;
 }
 
@@ -82,16 +67,11 @@ main {
   padding: 13px;
   border-radius: 12px;
   max-width: 90%;
-  line-height: 1.5;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-
-.bot {
-  background: #f4e9dc;
-  align-self: flex-start;
-}
-
+.bot { background: #f4e9dc; align-self: flex-start; }
 .user {
   background: var(--brown);
   color: white;
@@ -103,7 +83,6 @@ main {
   gap: 8px;
   margin-top: 15px;
 }
-
 input {
   flex: 1;
   min-width: 0;
@@ -112,7 +91,6 @@ input {
   border-radius: 10px;
   font-size: 16px;
 }
-
 button {
   border: 0;
   background: var(--orange);
@@ -122,19 +100,14 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
+button:disabled { opacity: 0.6; }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.notice {
+  text-align: center;
+  font-size: 12px;
+  color: #755d4d;
+  margin-top: 12px;
 }
-
-select {
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #cbb9a8;
-  background: white;
-}
-
 footer {
   text-align: center;
   padding: 25px;
@@ -145,30 +118,24 @@ footer {
 </head>
 
 <body>
-
 <header>
   <h2>HAUSA AI FOR AFRICA</h2>
   <p>AI for Every African, in Every Language.</p>
 </header>
 
 <main>
-
 <section class="welcome">
   <h1>Hausa AI Assistant 🌍</h1>
-  <p>
-    Your intelligent assistant for education,
-    information and business support.
-  </p>
+  <p>Your assistant for education, information and business support.</p>
 
-  <select id="language">
+  <select id="language" aria-label="Choose language">
     <option value="Hausa">Hausa</option>
     <option value="English">English</option>
   </select>
 </section>
 
 <section class="chat">
-
-  <div id="messages">
+  <div id="messages" aria-live="polite">
     <div class="message bot">
       Assalamu Alaikum! Barka da zuwa Hausa AI Assistant.
 
@@ -179,17 +146,15 @@ footer {
   </div>
 
   <div class="controls">
-    <input
-      id="question"
+    <input id="question"
       placeholder="Rubuta tambayarka..."
-      autocomplete="off"
-    >
-
-    <button type="button" onclick="sendMessage()">
-      Send
-    </button>
+      autocomplete="off">
+    <button id="sendButton" type="button">Send</button>
   </div>
 
+  <div class="notice">
+    Demo Mode – Early Development Prototype
+  </div>
 </section>
 </main>
 
@@ -199,72 +164,102 @@ footer {
 </footer>
 
 <script>
-async function sendMessage() {
-  const input = document.getElementById("question");
-  const messages = document.getElementById("messages");
-  const button = document.querySelector(".controls button");
+const input = document.getElementById("question");
+const messages = document.getElementById("messages");
+const language = document.getElementById("language");
+const sendButton = document.getElementById("sendButton");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+  return message;
+}
+
+function getDemoReply(question, selectedLanguage) {
+  const q = question.toLowerCase();
+
+  if (selectedLanguage === "English") {
+    if (/who are you|your name|what are you/.test(q)) {
+      return "I am Hausa AI for Africa, an early-stage AI assistant project designed to support African communities through education, information and small business assistance.";
+    }
+
+    if (/hello|hi|good morning|good evening/.test(q)) {
+      return "Hello! Welcome to Hausa AI for Africa. How can I help you today?";
+    }
+
+    if (/education|study|school|learn/.test(q)) {
+      return "Education is important for personal and community development. Choose a subject, set a learning goal, study regularly and practice what you learn. What subject would you like to explore?";
+    }
+
+    if (/business|customer|marketing|sell/.test(q)) {
+      return "A good business starts with understanding customers, offering useful products or services, managing costs and providing excellent customer service. What business topic would you like help with?";
+    }
+
+    if (/hausa|language/.test(q)) {
+      return "Hausa is an important language spoken across West Africa. Hausa AI for Africa aims to make digital information and learning more accessible in Hausa and other African languages.";
+    }
+
+    return "Thank you for your question. This is the Hausa AI for Africa Demo Mode. The current prototype supports basic sample responses. More advanced AI capabilities will be connected in a future version.";
+  }
+
+  if (/kai wanene|waye kai|sunanka|menene sunanka/.test(q)) {
+    return "Ni ne Hausa AI for Africa, mataimakin fasahar zamani da aka tsara domin taimakawa al'ummomin Afirka ta fuskar ilimi, bayanai da kasuwanci. A halin yanzu ina cikin matakin gwaji.";
+  }
+
+  if (/sannu|salam|assalamu|ina kwana|ina wuni/.test(q)) {
+    return "Wa alaikumus salam! Barka da zuwa Hausa AI for Africa. Yaya zan taimaka maka yau?";
+  }
+
+  if (/ilimi|karatu|makaranta|koyo|dalibi/.test(q)) {
+    return "Ilimi ginshiki ne na ci gaban mutum da al'umma. Ka zaɓi abin da kake son koya, ka tsara lokutan karatu, sannan ka riƙa yin atisaye. Wane fanni kake son mu tattauna?";
+  }
+
+  if (/kasuwanci|business|talla|abokin ciniki/.test(q)) {
+    return "Domin samun ci gaba a kasuwanci, ka fahimci bukatun kwastomominka, ka samar da ingantaccen kaya ko hidima, ka kula da kuɗin shiga da fita, sannan ka kyautata mu'amala da abokan ciniki. Wane irin kasuwanci kake yi?";
+  }
+
+  if (/hausa|yaren hausa|afirka/.test(q)) {
+    return "Harshen Hausa na daga cikin manyan harsunan Afirka. Manufar Hausa AI for Africa ita ce sauƙaƙa samun ilimi da bayanai ta Hausa da sauran harsunan Afirka.";
+  }
+
+  if (/na gode|nagode|thanks/.test(q)) {
+    return "Babu komai! Muna farin cikin taimaka maka. Ka ci gaba da amfani da Hausa AI for Africa Demo.";
+  }
+
+  return "Na gode da tambayarka. Wannan sigar gwaji ce ta Hausa AI for Africa. A halin yanzu tana bayar da amsoshin misali ne kawai. Za a haɗa cikakken AI a wani mataki na gaba.";
+}
+
+function sendMessage() {
   const question = input.value.trim();
-  const language = document.getElementById("language").value;
 
   if (!question) return;
 
-  const user = document.createElement("div");
-  user.className = "message user";
-  user.textContent = question;
-  messages.appendChild(user);
-
+  addMessage(question, "user");
   input.value = "";
-  button.disabled = true;
-  button.textContent = "Thinking...";
+  sendButton.disabled = true;
+  sendButton.textContent = "Thinking...";
 
-  const reply = document.createElement("div");
-  reply.className = "message bot";
-  reply.textContent = "Ina tunani...";
-  messages.appendChild(reply);
+  const reply = getDemoReply(question, language.value);
 
-  messages.scrollTop = messages.scrollHeight;
-
-  try {
-    const response = await fetch("/.netlify/functions/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        question: question,
-        language: language
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "AI connection failed.");
-    }
-
-    reply.textContent = data.answer || "Ba a samu amsa ba.";
-
-  } catch (error) {
-    reply.textContent =
-      "An samu matsala wajen haɗawa da AI. Ka sake gwadawa.";
-    console.error(error);
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Send";
-    messages.scrollTop = messages.scrollHeight;
-  }
+  setTimeout(() => {
+    addMessage(reply, "bot");
+    sendButton.disabled = false;
+    sendButton.textContent = "Send";
+    input.focus();
+  }, 500);
 }
 
-document.getElementById("question").addEventListener(
-  "keydown",
-  function(event) {
-    if (event.key === "Enter") {
-      sendMessage();
-    }
-  }
-);
-</script>
+sendButton.addEventListener("click", sendMessage);
 
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+</script>
 </body>
 </html>
+
