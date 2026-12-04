@@ -53,6 +53,7 @@ background:none;
 color:white;
 border:0;
 font-size:27px;
+cursor:pointer;
 }
 .btn{
 display:inline-block;
@@ -144,6 +145,17 @@ box-shadow:0 12px 30px #3b1b0812;
 .card .icon{font-size:36px;margin-bottom:15px}
 .card h3{color:var(--brown);margin-bottom:10px}
 .card p{color:#75665a;font-size:14px}
+.card-link{
+display:inline-block;
+margin-top:18px;
+padding:10px 16px;
+background:var(--orange);
+color:white;
+border-radius:6px;
+font-size:14px;
+font-weight:bold;
+}
+.card-link:hover{background:#8f3e13}
 .about{
 background:#f1e5d7;
 display:grid;
@@ -196,6 +208,7 @@ margin-bottom:30px;
 }
 footer h3{color:var(--gold);margin-bottom:12px}
 footer a{display:block;margin:8px 0;font-size:14px}
+footer a:hover{color:var(--gold)}
 .copyright{
 border-top:1px solid #674027;
 text-align:center;
@@ -236,12 +249,13 @@ HAUSA <span>AI</span>
 <small>FOR AFRICA</small>
 </a>
 
-<button class="menu" onclick="toggleMenu()">☰</button>
+<button class="menu" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
 
 <nav id="navigation">
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#solutions">Solutions</a>
+<a href="education.html">Education Assistant</a>
 <a href="#mission">Our Mission</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -288,6 +302,7 @@ real challenges in African communities.
 <h3>AI Education Assistant</h3>
 <p>Supporting learners with accessible explanations,
 educational resources and learning guidance.</p>
+<a href="education.html" class="card-link">Open Education Assistant →</a>
 </article>
 
 <article class="card">
@@ -401,6 +416,7 @@ Contact Our Team
 <a href="#about">About Us</a>
 <a href="#solutions">Our Solutions</a>
 <a href="#mission">Our Mission</a>
+<a href="education.html">Education Assistant</a>
 </div>
 
 <div>
@@ -426,4 +442,5 @@ document.getElementById("navigation").classList.toggle("open");
 
 </body>
 </html>
+
 
