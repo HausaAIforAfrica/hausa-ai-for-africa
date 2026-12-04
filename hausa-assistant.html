@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3B1B08">
+  <title>Hausa AI Assistant | Hausa AI for Africa</title>
+
+  <style>
+    :root {
+      --brown: #3B1B08;
+      --brown2: #5A2A0E;
+      --orange: #B5541C;
+      --gold: #F2B544;
+      --cream: #FFF8F0;
+      --white: #FFFFFF;
+      --text: #33251D;
+      --muted: #806F62;
+      --border: #EADBCB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--brown);
+      color: white;
+      padding: 17px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.35);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 18px 35px;
+      background: linear-gradient(135deg, #FFF8F0, #F8E5CE);
+    }
+
+    .hero .tag {
+      display: inline-block;
+      background: #F2B54433;
+      color: var(--brown);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: var(--brown);
+      font-size: clamp(27px, 6vw, 42px);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .assistant-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(59,27,8,.06);
+    }
+
+    .card-header {
+      background: var(--brown);
+      color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--brown);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .card-header h2 {
+      font-size: 17px;
+    }
+
+    .card-header p {
+      font-size: 12px;
+      color: #F5DDBE;
+    }
+
+    .chat-area {
+      min-height: 280px;
+      padding: 24px 18px;
+      background: #FFFCF8;
+    }
+
+    .welcome {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 600px;
+    }
+
+    .welcome h3 {
+      color: var(--brown);
+      margin-bottom: 9px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .notice {
+      margin: 18px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #FFF4DA;
+      border: 1px solid #F2D28D;
+      color: #68430C;
+      font-size: 13px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .input-area {
+      padding: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .input-area label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--brown);
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      font: inherit;
+      margin-bottom: 13px;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: not-allowed;
+      opacity: .65;
+      width: 100%;
+    }
+
+    .features {
+      margin-top: 35px;
+    }
+
+    .features h2 {
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 23px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .feature .icon {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .feature h3 {
+      color: var(--brown);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 45px;
+      background: var(--brown);
+      color: #F5E6D7;
+      text-align: center;
+      padding: 23px 15px;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media(max-width: 500px) {
+      header {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .hero {
+        padding-top: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">HAUSA AI FOR AFRICA</div>
+    <a class="back" href="index.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <span class="tag">AFRICAN LANGUAGE AI</span>
+    <h1>Hausa AI Assistant</h1>
+    <p>
+      Your intelligent language assistant for Hausa and English.
+      Communicate, learn, translate and explore new ideas.
+    </p>
+  </section>
+
+  <main>
+
+    <section class="assistant-card">
+
+      <div class="card-header">
+        <div class="avatar">AI</div>
+        <div>
+          <h2>Hausa AI Assistant</h2>
+          <p>Hausa and English Language Support</p>
+        </div>
+      </div>
+
+      <div class="chat-area">
+        <div class="welcome">
+          <h3>Sannu! Barka da zuwa.</h3>
+          <p>
+            Barka da zuwa Hausa AI Assistant.
+            Your Hausa language assistant is being prepared.
+            Soon, you will be able to ask questions, translate
+            words, improve your writing and learn in Hausa
+            and English.
+          </p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>AI Integration Pending</strong>
+        The assistant interface is ready. Live AI responses
+        will become available after secure AI service
+        integration is completed.
+      </div>
+
+      <div class="input-area">
+        <label for="language">Choose your language</label>
+        <select id="language">
+          <option value="ha">Hausa</option>
+          <option value="en">English</option>
+        </select>
+
+        <label for="message">Your message</label>
+        <textarea
+          id="message"
+          placeholder="Rubuta tambayarka a nan... / Type your question here..."
+          disabled
+        ></textarea>
+
+        <button type="button" disabled>
+          Send Message — Coming Soon
+        </button>
+      </div>
+
+    </section>
+
+    <section class="features">
+      <h2>What You Can Do</h2>
+
+      <div class="feature-grid">
+
+        <div class="feature">
+          <div class="icon">💬</div>
+          <h3>Hausa Conversation</h3>
+          <p>Communicate naturally in the Hausa language.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">🌍</div>
+          <h3>Translation</h3>
+          <p>Translate between Hausa and English.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">✍️</div>
+          <h3>Writing Assistance</h3>
+          <p>Get help with Hausa and English writing.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">📚</div>
+          <h3>Language Learning</h3>
+          <p>Improve your vocabulary and language skills.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">💡</div>
+          <h3>Questions and Answers</h3>
+          <p>Explore useful information and explanations.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">🤝</div>
+          <h3>African Communities</h3>
+          <p>Promoting African languages and digital inclusion.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>HAUSA AI FOR AFRICA</strong></p>
+    <p>Empowering Africa Through AI</p>
+    <p>© 2026 Hausa AI for Africa. All rights reserved.</p>
+    <p><a href="index.html">Return to Homepage</a></p>
+  </footer>
+
+</body>
+</html>
