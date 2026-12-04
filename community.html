@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3B1B08">
+  <meta name="description" content="Community Information Assistant by Hausa AI for Africa.">
+  <title>Community Information Assistant | Hausa AI for Africa</title>
+
+  <style>
+    :root {
+      --brown: #3B1B08;
+      --brown2: #5A2A0E;
+      --orange: #B5541C;
+      --gold: #F2B544;
+      --cream: #FFF8F0;
+      --white: #FFFFFF;
+      --text: #33251D;
+      --muted: #806F62;
+      --border: #EADBCB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--brown);
+      color: white;
+      padding: 17px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 18px;
+      background: linear-gradient(135deg, #FFF8F0, #F8E5CE);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #F2B54433;
+      color: var(--brown);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: var(--brown);
+      font-size: clamp(27px, 6vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .intro-card,
+    .info-card,
+    .request-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(59,27,8,.04);
+    }
+
+    .intro-card h2,
+    .section-title {
+      color: var(--brown);
+      margin-bottom: 9px;
+    }
+
+    .intro-card p,
+    .info-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-title {
+      font-size: 23px;
+      text-align: center;
+      margin: 35px 0 18px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+    }
+
+    .info-card {
+      margin: 0;
+      transition: transform .2s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .icon {
+      font-size: 29px;
+      margin-bottom: 9px;
+    }
+
+    .info-card h3 {
+      color: var(--brown);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .request-card h2 {
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .request-card > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      color: var(--brown);
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+      margin-bottom: 15px;
+      background: white;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: bold;
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      margin-top: 17px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #FFF4DA;
+      border: 1px solid #F2D28D;
+      color: #68430C;
+      font-size: 13px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mission {
+      text-align: center;
+      padding: 30px 18px;
+      margin-top: 30px;
+      background: #F5E6D7;
+      border-radius: 15px;
+    }
+
+    .mission h2 {
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .mission p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 45px;
+      background: var(--brown);
+      color: #F5E6D7;
+      text-align: center;
+      padding: 24px 15px;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media(max-width: 500px) {
+      header {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">HAUSA AI FOR AFRICA</div>
+    <a class="back" href="index.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <span class="tag">COMMUNITY EMPOWERMENT</span>
+    <h1>Community Information Assistant</h1>
+    <p>
+      Access useful community information, discover local
+      services, learn about opportunities and stay informed
+      through African languages.
+    </p>
+  </section>
+
+  <main>
+
+    <section class="intro-card">
+      <h2>Welcome to Community Information</h2>
+      <p>
+        Our goal is to make useful information easier to
+        understand and access for communities across Africa.
+        Starting with Hausa and English, this platform is
+        being developed to support community knowledge,
+        awareness and digital inclusion.
+      </p>
+    </section>
+
+    <h2 class="section-title">Explore Community Services</h2>
+
+    <section class="category-grid">
+
+      <article class="info-card">
+        <div class="icon">🏥</div>
+        <h3>Health Information</h3>
+        <p>
+          General health awareness, public health education
+          and information about available health services.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon">🏫</div>
+        <h3>Education Information</h3>
+        <p>
+          Discover educational resources, learning centers,
+          school information and academic opportunities.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon">🏛️</div>
+        <h3>Government Services</h3>
+        <p>
+          Find guidance about public services, civic
+          information and government programs.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon">💼</div>
+        <h3>Jobs and Opportunities</h3>
+        <p>
+          Explore employment information, training programs
+          and opportunities for young people.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon">🌾</div>
+        <h3>Agriculture</h3>
+        <p>
+          Access general agricultural knowledge, farming
+          education and useful community resources.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon">📢</div>
+        <h3>Community News</h3>
+        <p>
+          Share verified community announcements,
+          public awareness information and updates.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon">🤝</div>
+        <h3>Community Support</h3>
+        <p>
+          Discover local organizations, support services
+          and community development initiatives.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon">💡</div>
+        <h3>Digital Awareness</h3>
+        <p>
+          Learn about digital skills, internet safety
+          and responsible technology use.
+        </p>
+      </article>
+
+    </section>
+
+    <h2 class="section-title">Ask a Community Question</h2>
+
+    <section class="request-card">
+      <h2>How Can We Help You?</h2>
+      <p>
+        Choose your language and community topic, then
+        prepare your question for the Community Assistant.
+      </p>
+
+      <form>
+        <label for="language">Preferred Language</label>
+        <select id="language" disabled>
+          <option>Hausa</option>
+          <option>English</option>
+        </select>
+
+        <label for="topic">Select Information Category</label>
+        <select id="topic" disabled>
+          <option>Choose a category</option>
+          <option>Health Information</option>
+          <option>Education Information</option>
+          <option>Government Services</option>
+          <option>Jobs and Opportunities</option>
+          <option>Agriculture</option>
+          <option>Community News</option>
+          <option>Community Support</option>
+          <option>Digital Awareness</option>
+        </select>
+
+        <label for="location">Community or Location</label>
+        <input
+          id="location"
+          type="text"
+          placeholder="Example: Funtua, Katsina State"
+          disabled
+        >
+
+        <label for="question">Your Question</label>
+        <textarea
+          id="question"
+          placeholder="Rubuta tambayarka a nan..."
+          disabled
+        ></textarea>
+
+        <button class="submit-btn" type="button" disabled>
+          Submit Question — Coming Soon
+        </button>
+      </form>
+
+      <div class="notice">
+        <strong>Community Assistant – Integration Pending</strong>
+        This page is currently an interface preview.
+        Live answers, verified local information and
+        community data services will be added after
+        the required systems are connected.
+      </div>
+    </section>
+
+    <section class="mission">
+      <h2>Our Community Mission</h2>
+      <p>
+        Hausa AI for Africa is committed to making digital
+        knowledge more accessible, supporting African
+        languages and helping communities benefit from
+        responsible artificial intelligence.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>HAUSA AI FOR AFRICA</strong></p>
+    <p>Empowering Africa Through AI</p>
+    <p>© 2026 Hausa AI for Africa. All rights reserved.</p>
+    <p><a href="index.html">Return to Homepage</a></p>
+  </footer>
+
+</body>
+  </html>
+  
