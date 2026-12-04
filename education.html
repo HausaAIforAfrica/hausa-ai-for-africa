@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3B1B08">
+<meta name="description" content="Hausa AI for Africa Education Assistant">
+<title>Education Assistant | Hausa AI for Africa</title>
+
+<style>
+:root {
+  --brown: #3B1B08;
+  --orange: #B5541C;
+  --gold: #F2B544;
+  --cream: #FFF8F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+}
+
+header {
+  background: var(--brown);
+  color: white;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+header h2 {
+  color: var(--gold);
+  margin: 0;
+}
+
+header p {
+  font-size: 13px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 18px;
+}
+
+.hero {
+  text-align: center;
+  padding: 20px 5px;
+}
+
+.hero h1 {
+  font-size: 28px;
+}
+
+.hero p {
+  line-height: 1.7;
+  color: #755d4d;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #ead8c5;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbb9a8;
+  border-radius: 9px;
+  font-size: 16px;
+  background: white;
+  color: var(--brown);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 15px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#answer {
+  display: none;
+  background: #f4e9dc;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 10px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.subject {
+  padding: 15px 8px;
+  background: #f4e9dc;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.subject strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.note {
+  color: #755d4d;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: #755d4d;
+}
+
+@media (max-width: 400px) {
+  .subjects {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>HAUSA AI FOR AFRICA 🌍</h2>
+  <p>AI for Every African, in Every Language.</p>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>🎓 Education Assistant</h1>
+  <p>
+    Your personal learning companion.
+    Ask questions, explore subjects and improve your knowledge.
+  </p>
+</section>
+
+<section class="panel">
+  <h3>Explore Subjects</h3>
+
+  <div class="subjects">
+    <div class="subject">
+      <strong>➗ Mathematics</strong>
+      Numbers and calculations
+    </div>
+
+    <div class="subject">
+      <strong>📖 English</strong>
+      Grammar and writing
+    </div>
+
+    <div class="subject">
+      <strong>🔬 Basic Science</strong>
+      Science and discovery
+    </div>
+
+    <div class="subject">
+      <strong>💻 Computer Studies</strong>
+      Digital skills
+    </div>
+
+    <div class="subject">
+      <strong>📝 Hausa Language</strong>
+      Hausa learning
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Ask Your Learning Question</h3>
+
+  <form id="educationForm">
+
+    <label for="subject">Choose Subject</label>
+    <select id="subject" required>
+      <option value="Mathematics">Mathematics</option>
+      <option value="English Language">English Language</option>
+      <option value="Basic Science">Basic Science</option>
+      <option value="Computer Studies">Computer Studies</option>
+      <option value="Hausa Language">Hausa Language</option>
+    </select>
+
+    <label for="language">Answer Language</label>
+    <select id="language">
+      <option value="Hausa">Hausa</option>
+      <option value="English">English</option>
+    </select>
+
+    <label for="question">Your Question</label>
+    <textarea
+      id="question"
+      placeholder="Write your learning question here..."
+      required
+      maxlength="3000"></textarea>
+
+    <button type="submit" id="askButton">
+      Ask Education Assistant
+    </button>
+
+  </form>
+
+  <div id="answer" aria-live="polite"></div>
+
+  <p class="note">
+    Education Assistant – Early Development.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  HAUSA AI FOR AFRICA © 2026<br>
+  Education for Every African.
+</footer>
+
+<script>
+const form = document.getElementById("educationForm");
+const answer = document.getElementById("answer");
+const button = document.getElementById("askButton");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const subject = document.getElementById("subject").value;
+  const language = document.getElementById("language").value;
+  const question = document.getElementById("question").value.trim();
+
+  if (!question) return;
+
+  button.disabled = true;
+  button.textContent = "Thinking...";
+  answer.style.display = "block";
+  answer.textContent = language === "Hausa"
+    ? "Ana haɗawa da Education Assistant..."
+    : "Connecting to Education Assistant...";
+
+  try {
+    const response = await fetch("/.netlify/functions/education", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        subject,
+        language,
+        question
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI service unavailable.");
+    }
+
+    answer.textContent = data.answer || "No answer received.";
+
+  } catch (error) {
+    answer.textContent = language === "Hausa"
+      ? "An samu matsala wajen haɗawa da AI. Ka sake gwadawa."
+      : "There was a problem connecting to AI. Please try again.";
+
+    console.error(error);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Ask Education Assistant";
+  }
+});
+</script>
+
+</body>
+</html>
