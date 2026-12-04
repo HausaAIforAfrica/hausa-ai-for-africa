@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3B1B08">
+  <meta name="description" content="Discover jobs, scholarships, grants, training and opportunities across Africa.">
+  <title>Opportunities Hub | Hausa AI for Africa</title>
+
+  <style>
+    :root {
+      --brown: #3B1B08;
+      --brown2: #5A2A0E;
+      --orange: #B5541C;
+      --gold: #F2B544;
+      --cream: #FFF8F0;
+      --white: #FFFFFF;
+      --text: #33251D;
+      --muted: #806F62;
+      --border: #EADBCB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--brown);
+      color: white;
+      padding: 17px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 18px;
+      background: linear-gradient(135deg, #FFF8F0, #F8E5CE);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #F2B54433;
+      color: var(--brown);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: var(--brown);
+      font-size: clamp(27px, 6vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .intro, .opportunity, .request {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(59,27,8,.04);
+    }
+
+    .intro {
+      margin-bottom: 30px;
+    }
+
+    .intro h2, .request h2 {
+      color: var(--brown);
+      margin-bottom: 9px;
+    }
+
+    .intro p, .opportunity p, .request > p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--brown);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .opportunity {
+      transition: transform .2s;
+    }
+
+    .opportunity:hover {
+      transform: translateY(-3px);
+    }
+
+    .icon {
+      font-size: 29px;
+      margin-bottom: 9px;
+    }
+
+    .opportunity h3 {
+      color: var(--brown);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .request {
+      margin-bottom: 25px;
+    }
+
+    .request > p {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+      margin-bottom: 15px;
+      background: white;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: bold;
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      margin-top: 17px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #FFF4DA;
+      border: 1px solid #F2D28D;
+      color: #68430C;
+      font-size: 13px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tips {
+      background: #F5E6D7;
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 30px;
+    }
+
+    .tips h2 {
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+
+    .tips ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tips li {
+      margin-bottom: 7px;
+    }
+
+    footer {
+      margin-top: 45px;
+      background: var(--brown);
+      color: #F5E6D7;
+      text-align: center;
+      padding: 24px 15px;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media(max-width: 500px) {
+      header {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">HAUSA AI FOR AFRICA</div>
+    <a class="back" href="index.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <span class="tag">YOUR FUTURE STARTS HERE</span>
+    <h1>Opportunities Hub</h1>
+    <p>
+      Discover jobs, scholarships, grants, skills training
+      and other opportunities to learn, grow and succeed
+      across Africa.
+    </p>
+  </section>
+
+  <main>
+
+    <section class="intro">
+      <h2>Welcome to Opportunities Hub</h2>
+      <p>
+        Opportunities Hub is being developed to help
+        individuals, students, graduates and entrepreneurs
+        discover useful opportunities. Our goal is to make
+        opportunity information easier to understand and
+        access in Hausa and English.
+      </p>
+    </section>
+
+    <h2 class="section-title">Explore Opportunities</h2>
+
+    <section class="opportunity-grid">
+
+      <article class="opportunity">
+        <div class="icon">💼</div>
+        <h3>Job Opportunities</h3>
+        <p>
+          Discover employment information, career resources,
+          remote work and professional opportunities.
+        </p>
+      </article>
+
+      <article class="opportunity">
+        <div class="icon">🎓</div>
+        <h3>Scholarships</h3>
+        <p>
+          Explore scholarship information, academic funding
+          and educational opportunities.
+        </p>
+      </article>
+
+      <article class="opportunity">
+        <div class="icon">💰</div>
+        <h3>Grants and Funding</h3>
+        <p>
+          Learn about grants, business funding programs
+          and development support opportunities.
+        </p>
+      </article>
+
+      <article class="opportunity">
+        <div class="icon">📚</div>
+        <h3>Skills Training</h3>
+        <p>
+          Find information about digital skills, vocational
+          learning and professional training.
+        </p>
+      </article>
+
+      <article class="opportunity">
+        <div class="icon">🏢</div>
+        <h3>Internships</h3>
+        <p>
+          Explore internship programs and opportunities
+          to gain practical work experience.
+        </p>
+      </article>
+
+      <article class="opportunity">
+        <div class="icon">🚀</div>
+        <h3>Entrepreneurship Programs</h3>
+        <p>
+          Discover business development programs,
+          startup support and entrepreneurship training.
+        </p>
+      </article>
+
+      <article class="opportunity">
+        <div class="icon">🤝</div>
+        <h3>Volunteer Opportunities</h3>
+        <p>
+          Learn about volunteering, community service
+          and social impact opportunities.
+        </p>
+      </article>
+
+      <article class="opportunity">
+        <div class="icon">🌍</div>
+        <h3>International Opportunities</h3>
+        <p>
+          Explore international learning, exchange
+          and development opportunities.
+        </p>
+      </article>
+
+    </section>
+
+    <h2 class="section-title">Find an Opportunity</h2>
+
+    <section class="request">
+      <h2>What Are You Looking For?</h2>
+      <p>
+        Select your preferred opportunity category
+        and prepare your search request.
+      </p>
+
+      <form>
+
+        <label for="language">Preferred Language</label>
+        <select id="language" disabled>
+          <option>Hausa</option>
+          <option>English</option>
+        </select>
+
+        <label for="category">Opportunity Category</label>
+        <select id="category" disabled>
+          <option>Choose a category</option>
+          <option>Jobs</option>
+          <option>Scholarships</option>
+          <option>Grants and Funding</option>
+          <option>Skills Training</option>
+          <option>Internships</option>
+          <option>Entrepreneurship Programs</option>
+          <option>Volunteer Opportunities</option>
+          <option>International Opportunities</option>
+        </select>
+
+        <label for="location">Preferred Location</label>
+        <input
+          type="text"
+          id="location"
+          placeholder="Example: Nigeria, Africa or Remote"
+          disabled
+        >
+
+        <label for="details">Tell Us What You Need</label>
+        <textarea
+          id="details"
+          placeholder="Describe the opportunity you are looking for..."
+          disabled
+        ></textarea>
+
+        <button type="button" disabled>
+          Search Opportunities — Coming Soon
+        </button>
+
+      </form>
+
+      <div class="notice">
+        <strong>Opportunities Hub – Integration Pending</strong>
+        This page is currently an interface preview.
+        Live opportunity listings, search services and
+        verified application links will be added after
+        the required systems are connected.
+      </div>
+    </section>
+
+    <section class="tips">
+      <h2>Stay Safe When Applying</h2>
+      <ul>
+        <li>Verify opportunities through official websites.</li>
+        <li>Check eligibility requirements and application deadlines.</li>
+        <li>Be careful with requests for money or sensitive information.</li>
+        <li>Never share passwords, OTPs or private account details.</li>
+        <li>Read application terms before submitting your details.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>HAUSA AI FOR AFRICA</strong></p>
+    <p>Empowering Africa Through AI</p>
+    <p>© 2026 Hausa AI for Africa. All rights reserved.</p>
+    <p><a href="index.html">Return to Homepage</a></p>
+  </footer>
+
+</body>
+  </html>
+          
