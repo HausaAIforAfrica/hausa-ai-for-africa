@@ -2,490 +2,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | HAUSA AI FOR AFRICA</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-:root {
-  --brown:#3B1B08;
-  --orange:#B5541C;
-  --gold:#F2B544;
-  --cream:#FFF8F0;
-  --white:#ffffff;
-  --text:#30251e;
-  --muted:#81756c;
-  --border:#eee3d9;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:var(--text);
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-
-/* Login */
-.login-page{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-}
-.login-card{
-  width:100%;
-  max-width:420px;
-  background:white;
-  padding:32px;
-  border-radius:18px;
-  box-shadow:0 8px 35px #3b1b0815;
-}
-.brand{
-  text-align:center;
-  color:var(--brown);
-  font-weight:bold;
-  font-size:22px;
-  margin-bottom:10px;
-}
-.login-card h2{text-align:center;margin:20px 0 8px}
-.login-card p{text-align:center;color:var(--muted);font-size:14px}
-.login-card input{
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  margin-top:15px;
-}
-.primary-btn{
-  width:100%;
-  border:0;
-  padding:14px;
-  background:var(--orange);
-  color:white;
-  border-radius:9px;
-  margin-top:18px;
-  font-weight:bold;
-}
-.message{
-  margin-top:15px;
-  font-size:13px;
-  text-align:center;
-  color:var(--orange);
-  overflow-wrap:anywhere;
-}
-
-/* Dashboard */
-.layout{min-height:100vh;display:flex}
-.sidebar{
-  width:255px;
-  background:var(--brown);
-  color:white;
-  padding:25px 16px;
-  flex-shrink:0;
-}
-.logo{font-size:19px;font-weight:bold;margin-bottom:7px}
-.logo-sub{font-size:11px;color:#e7c9a9;margin-bottom:35px}
-.nav-label{
-  color:#d6b89e;
-  font-size:11px;
-  text-transform:uppercase;
-  margin:20px 10px 10px;
-}
-.nav-btn{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:#f8e9db;
-  text-align:left;
-  padding:13px 12px;
-  border-radius:8px;
-  margin-bottom:5px;
-}
-.nav-btn:hover,.nav-btn.active{
-  background:var(--orange);
-  color:white;
-}
-.main{flex:1;min-width:0}
-.topbar{
-  background:white;
-  padding:18px 25px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--border);
-  gap:12px;
-}
-.topbar h2{font-size:19px;color:var(--brown)}
-.admin-email{font-size:12px;color:var(--muted)}
-.logout{
-  border:1px solid var(--border);
-  background:white;
-  color:var(--orange);
-  padding:10px 15px;
-  border-radius:8px;
-}
-.content{padding:28px}
-.welcome{margin-bottom:25px}
-.welcome h1{font-size:25px;color:var(--brown)}
-.welcome p{color:var(--muted);margin-top:8px;font-size:14px}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-}
-.stat{
-  background:white;
-  padding:22px;
-  border:1px solid var(--border);
-  border-radius:13px;
-}
-.stat small{color:var(--muted)}
-.stat h2{font-size:27px;color:var(--orange);margin-top:13px}
-.panel{
-  background:white;
-  padding:23px;
-  margin-top:22px;
-  border:1px solid var(--border);
-  border-radius:13px;
-}
-.panel h3{color:var(--brown);margin-bottom:12px}
-.panel p{font-size:14px;color:var(--muted);line-height:1.7}
-.section-content{display:none}
-.section-content.active{display:block}
-.notice{
-  background:#fff6e6;
-  border:1px solid #f1d9a9;
-  color:#76501c;
-  padding:15px;
-  border-radius:9px;
-  margin-top:16px;
-  font-size:13px;
-  line-height:1.6;
-}
-.status{
-  margin-top:15px;
-  font-size:13px;
-  color:var(--muted);
-}
-
-@media(max-width:850px){
-  .layout{display:block}
-  .sidebar{width:100%;padding:18px}
-  .logo-sub{margin-bottom:15px}
-  .nav-list{
-    display:flex;
-    overflow-x:auto;
-    gap:6px;
-    padding-bottom:5px;
-  }
-  .nav-label{display:none}
-  .nav-btn{white-space:nowrap;width:auto;flex-shrink:0}
-  .content{padding:18px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:480px){
-  .topbar{padding:14px;flex-wrap:wrap}
-  .topbar h2{font-size:16px}
-  .content{padding:14px}
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stat{padding:15px}
-  .stat h2{font-size:23px}
-  .login-card{padding:23px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAUSA AI FOR AFRICA | Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --brown: #3B1B08;
+      --orange: #B5541C;
+      --gold: #F2B544;
+      --cream: #FFF8F0;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+    }
+    header {
+      background: var(--brown);
+      color: white;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h2 { margin: 0; font-size: 19px; }
+    button {
+      background: var(--orange);
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    main { max-width: 1100px; margin: auto; padding: 20px; }
+    .panel {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #3b1b0812;
+      margin-bottom: 20px;
+    }
+    .login {
+      max-width: 430px;
+      margin: 55px auto;
+    }
+    input {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin: 12px 0;
+      border: 1px solid #d8c9bd;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+    .stat {
+      background: white;
+      padding: 20px;
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+    }
+    .stat h3 { margin: 0 0 8px; font-size: 15px; }
+    .stat strong { font-size: 25px; }
+    .notice { color: #7a4a24; line-height: 1.6; }
+    .hidden { display: none !important; }
+    #message { color: #a12c18; line-height: 1.5; }
+    footer { text-align: center; padding: 25px; color: #765b49; }
+  </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
-<section id="loginPage" class="login-page">
-  <div class="login-card">
-    <div class="brand">🌍 HAUSA AI FOR AFRICA</div>
+<header>
+  <h2>🌍 HAUSA AI FOR AFRICA — ADMIN</h2>
+  <button id="logoutBtn" class="hidden">Logout</button>
+</header>
+
+<main>
+  <section id="loginSection" class="panel login">
     <h2>Admin Login</h2>
-    <p>Secure access to the platform dashboard</p>
-
+    <p>Sign in with your authorized administrator account.</p>
     <form id="loginForm">
-      <input id="email" type="email"
-        placeholder="Admin email" required>
-
-      <input id="password" type="password"
-        placeholder="Password" required>
-
-      <button class="primary-btn" type="submit">
-        Sign In
-      </button>
+      <input id="email" type="email" placeholder="Admin email" required autocomplete="username">
+      <input id="password" type="password" placeholder="Password" required autocomplete="current-password">
+      <button id="loginBtn" type="submit">Sign In</button>
     </form>
+    <p id="message" role="alert"></p>
+  </section>
 
-    <div id="loginMessage" class="message"></div>
-  </div>
-</section>
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <h2>Welcome to Admin Dashboard</h2>
+      <p class="notice">
+        You are signed in with an administrator account.
+        This dashboard is the starting point for managing the platform.
+      </p>
+      <p id="adminEmail"></p>
+    </div>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="hidden">
-  <div class="layout">
+    <h2>Platform Overview</h2>
+    <div class="grid">
+      <div class="stat"><h3>Users</h3><strong>—</strong></div>
+      <div class="stat"><h3>Opportunities</h3><strong>—</strong></div>
+      <div class="stat"><h3>Community Requests</h3><strong>—</strong></div>
+      <div class="stat"><h3>Education Questions</h3><strong>—</strong></div>
+      <div class="stat"><h3>Business Requests</h3><strong>—</strong></div>
+      <div class="stat"><h3>Feedback</h3><strong>—</strong></div>
+    </div>
 
-    <aside class="sidebar">
-      <div class="logo">🌍 HAUSA AI</div>
-      <div class="logo-sub">FOR AFRICA — ADMIN PANEL</div>
+    <div class="panel">
+      <h2>Management Modules</h2>
+      <p>Opportunities Management — Coming next</p>
+      <p>Community Requests — Coming next</p>
+      <p>Education Questions — Coming next</p>
+      <p>Business Requests — Coming next</p>
+      <p>User Management — Coming next</p>
+      <p>Language Management — Coming next</p>
+      <p>Platform Settings — Coming next</p>
+      <p>Reports and Feedback — Coming next</p>
+    </div>
 
-      <div class="nav-label">Main Menu</div>
+    <div class="panel">
+      <h2>Security Notice</h2>
+      <p class="notice">
+        Admin access is checked through Supabase authentication and the
+        is_admin() database function. Do not expose a Supabase secret or
+        service_role key in this website.
+      </p>
+    </div>
+  </section>
+</main>
 
-      <div class="nav-list">
-        <button class="nav-btn active" data-section="overview">📊 Overview</button>
-        <button class="nav-btn" data-section="users">👥 Users</button>
-        <button class="nav-btn" data-section="education">🎓 Education</button>
-        <button class="nav-btn" data-section="community">🌍 Community</button>
-        <button class="nav-btn" data-section="business">🏢 Business</button>
-        <button class="nav-btn" data-section="opportunities">💼 Opportunities</button>
-        <button class="nav-btn" data-section="feedback">⭐ Feedback & Reports</button>
-        <button class="nav-btn" data-section="languages">🌐 Languages</button>
-        <button class="nav-btn" data-section="settings">⚙️ Settings</button>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <h2>Administration Dashboard</h2>
-        <div>
-          <div id="adminEmail" class="admin-email"></div>
-          <button id="logoutBtn" class="logout">Logout</button>
-        </div>
-      </header>
-
-      <div class="content">
-
-        <div class="welcome">
-          <h1 id="pageTitle">Dashboard Overview</h1>
-          <p>Welcome to HAUSA AI FOR AFRICA administration.</p>
-        </div>
-
-        <div id="overview" class="section-content active">
-          <div class="stats">
-            <div class="stat">
-              <small>Registered Users</small>
-              <h2>—</h2>
-            </div>
-            <div class="stat">
-              <small>Opportunities</small>
-              <h2>—</h2>
-            </div>
-            <div class="stat">
-              <small>Education Questions</small>
-              <h2>—</h2>
-            </div>
-            <div class="stat">
-              <small>Community Requests</small>
-              <h2>—</h2>
-            </div>
-            <div class="stat">
-              <small>Business Requests</small>
-              <h2>—</h2>
-            </div>
-            <div class="stat">
-              <small>Feedback</small>
-              <h2>—</h2>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>Platform Status</h3>
-            <p>
-              Admin authentication is connected.
-              Database management and live statistics
-              will be enabled after secure backend integration.
-            </p>
-            <div class="notice">
-              Security notice: This dashboard does not expose
-              database service keys or admin credentials.
-            </div>
-          </div>
-        </div>
-
-        <div id="users" class="section-content">
-          <div class="panel">
-            <h3>User Management</h3>
-            <p>Manage registered platform users.</p>
-            <div class="notice">User management backend integration pending.</div>
-          </div>
-        </div>
-
-        <div id="education" class="section-content">
-          <div class="panel">
-            <h3>Education Questions</h3>
-            <p>Review student questions and education activity.</p>
-            <div class="notice">Education management integration pending.</div>
-          </div>
-        </div>
-
-        <div id="community" class="section-content">
-          <div class="panel">
-            <h3>Community Requests</h3>
-            <p>Review requests submitted by communities.</p>
-            <div class="notice">Community management integration pending.</div>
-          </div>
-        </div>
-
-        <div id="business" class="section-content">
-          <div class="panel">
-            <h3>Business Support</h3>
-            <p>Review business support requests.</p>
-            <div class="notice">Business management integration pending.</div>
-          </div>
-        </div>
-
-        <div id="opportunities" class="section-content">
-          <div class="panel">
-            <h3>Opportunities Management</h3>
-            <p>Manage jobs, scholarships, grants and training.</p>
-            <div class="notice">Opportunity management integration pending.</div>
-          </div>
-        </div>
-
-        <div id="feedback" class="section-content">
-          <div class="panel">
-            <h3>Feedback & Reports</h3>
-            <p>Review feedback and content reports.</p>
-            <div class="notice">Feedback and reports integration pending.</div>
-          </div>
-        </div>
-
-        <div id="languages" class="section-content">
-          <div class="panel">
-            <h3>Language Management</h3>
-            <p>Manage the global language catalogue.</p>
-            <div class="notice">Language management integration pending.</div>
-          </div>
-        </div>
-
-        <div id="settings" class="section-content">
-          <div class="panel">
-            <h3>Platform Settings</h3>
-            <p>Manage platform configuration and security.</p>
-            <div class="notice">Platform settings integration pending.</div>
-          </div>
-        </div>
-
-        <div id="dashboardStatus" class="status"></div>
-
-      </div>
-    </main>
-  </div>
-</section>
+<footer>© 2026 HAUSA AI FOR AFRICA | AI for Every African, in Every Language.</footer>
 
 <script>
-// Supabase project configuration
-const SUPABASE_URL = "https://murdlrtmyzauzizzojra.supabase.co";
+  // Supabase public project configuration
+  const SUPABASE_URL = "https://murdlrtmyzauzizzojra.supabase.co";
 
-// Replace with your Supabase Publishable key.
-// Never use the service_role or secret key here.
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+  // Paste your Supabase Publishable Key between these quotation marks.
+  // Never use a service_role or secret key here.
+  const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+  const loginSection = document.getElementById("loginSection");
+  const dashboard = document.getElementById("dashboard");
+  const loginForm = document.getElementById("loginForm");
+  const loginBtn = document.getElementById("loginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const message = document.getElementById("message");
 
-const loginPage = document.getElementById("loginPage");
-const dashboard = document.getElementById("dashboard");
-const loginMessage = document.getElementById("loginMessage");
+  let supabaseClient;
 
-async function verifyAdmin() {
-  const { data: { session } } = await client.auth.getSession();
-
-  if (!session) {
-    showLogin();
-    return;
+  function showLogin(text = "") {
+    loginSection.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    logoutBtn.classList.add("hidden");
+    message.textContent = text;
   }
 
-  const { data, error } = await client.rpc("is_admin");
-
-  if (error || data !== true) {
-    await client.auth.signOut();
-    showLogin();
-    loginMessage.textContent =
-      "Access denied. This account is not an authorized administrator.";
-    return;
+  function showDashboard(email) {
+    loginSection.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    logoutBtn.classList.remove("hidden");
+    document.getElementById("adminEmail").textContent =
+      "Signed in as: " + email;
   }
 
-  showDashboard(session.user.email);
-}
+  async function verifyAdmin(session) {
+    if (!session) {
+      showLogin();
+      return;
+    }
 
-function showLogin() {
-  loginPage.classList.remove("hidden");
-  dashboard.classList.add("hidden");
-}
+    const { data, error } = await supabaseClient.rpc("is_admin");
 
-function showDashboard(email) {
-  loginPage.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  document.getElementById("adminEmail").textContent = email;
-}
+    if (error || data !== true) {
+      await supabaseClient.auth.signOut();
+      showLogin("Access denied. This account is not an administrator.");
+      return;
+    }
 
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  loginMessage.textContent = "Signing in...";
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const { error } = await client.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    loginMessage.textContent = error.message;
-    return;
+    showDashboard(session.user.email);
   }
 
-  await verifyAdmin();
-});
+  async function initialize() {
+    if (
+      SUPABASE_ANON_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE" ||
+      !SUPABASE_ANON_KEY.trim()
+    ) {
+      showLogin("Please add your Supabase Publishable Key in admin.html.");
+      loginBtn.disabled = true;
+      return;
+    }
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await client.auth.signOut();
-  showLogin();
-  loginMessage.textContent = "You have signed out.";
-});
-
-document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    const section = button.dataset.section;
-
-    document.querySelectorAll(".nav-btn").forEach(btn =>
-      btn.classList.remove("active")
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
     );
 
-    document.querySelectorAll(".section-content").forEach(item =>
-      item.classList.remove("active")
-    );
+    const { data, error } = await supabaseClient.auth.getSession();
 
-    button.classList.add("active");
-    document.getElementById(section).classList.add("active");
+    if (error) {
+      showLogin("Unable to check login session. Please refresh and try again.");
+      return;
+    }
 
-    document.getElementById("pageTitle").textContent =
-      button.textContent.replace(/^[^\w]+/, "").trim();
-  });
-});
+    await verifyAdmin(data.session);
 
-client.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT" || !session) {
-    showLogin();
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        showLogin();
+      } else if (event === "SIGNED_IN" && session) {
+        setTimeout(() => verifyAdmin(session), 0);
+      }
+    });
   }
-});
 
-if (SUPABASE_ANON_KEY === "YOUR_SUPABASE_PUBLISHABLE_KEY") {
-  loginMessage.textContent =
-    "Setup required: Add your Supabase Publishable key before using login.";
-} else {
-  verifyAdmin();
-}
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!supabaseClient) return;
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Signing in...";
+    message.textContent = "";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = "Login failed. Check your email and password.";
+      loginBtn.disabled = false;
+      loginBtn.textContent = "Sign In";
+      return;
+    }
+
+    await verifyAdmin(data.session);
+
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Sign In";
+  });
+
+  logoutBtn.addEventListener("click", async () => {
+    logoutBtn.disabled = true;
+    const { error } = await supabaseClient.auth.signOut();
+    logoutBtn.disabled = false;
+
+    if (error) {
+      alert("Logout failed. Please try again.");
+    } else {
+      showLogin("You have signed out.");
+    }
+  });
+
+  initialize();
 </script>
-
 </body>
 </html>
+
