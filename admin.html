@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#3B1B08">
-  <title>HAUSA AI FOR AFRICA - Admin Dashboard</title>
+  <title>HAUSA AI FOR AFRICA | Admin Dashboard</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -15,7 +15,6 @@
       --orange: #B5541C;
       --gold: #F2B544;
       --cream: #FFF8F0;
-      --white: #FFFFFF;
     }
 
     * { box-sizing: border-box; }
@@ -38,10 +37,9 @@
       flex-wrap: wrap;
     }
 
-    header h2 { margin: 0; font-size: 20px; }
+    header h2 { margin: 0; font-size: 19px; }
 
     main {
-      width: 100%;
       max-width: 1100px;
       margin: auto;
       padding: 20px;
@@ -61,6 +59,7 @@
     }
 
     input {
+      display: block;
       width: 100%;
       padding: 14px;
       margin: 12px 0;
@@ -72,7 +71,7 @@
     button {
       background: var(--orange);
       color: white;
-      border: none;
+      border: 0;
       border-radius: 8px;
       padding: 13px 18px;
       font-size: 15px;
@@ -179,35 +178,12 @@
     <h2>Platform Overview</h2>
 
     <div class="grid">
-      <div class="stat">
-        <h3>Users</h3>
-        <strong>—</strong>
-      </div>
-
-      <div class="stat">
-        <h3>Opportunities</h3>
-        <strong>—</strong>
-      </div>
-
-      <div class="stat">
-        <h3>Community Requests</h3>
-        <strong>—</strong>
-      </div>
-
-      <div class="stat">
-        <h3>Education Questions</h3>
-        <strong>—</strong>
-      </div>
-
-      <div class="stat">
-        <h3>Business Requests</h3>
-        <strong>—</strong>
-      </div>
-
-      <div class="stat">
-        <h3>Feedback</h3>
-        <strong>—</strong>
-      </div>
+      <div class="stat"><h3>Users</h3><strong>—</strong></div>
+      <div class="stat"><h3>Opportunities</h3><strong>—</strong></div>
+      <div class="stat"><h3>Community Requests</h3><strong>—</strong></div>
+      <div class="stat"><h3>Education Questions</h3><strong>—</strong></div>
+      <div class="stat"><h3>Business Requests</h3><strong>—</strong></div>
+      <div class="stat"><h3>Feedback</h3><strong>—</strong></div>
     </div>
 
     <div class="panel" style="margin-top:22px">
@@ -225,9 +201,9 @@
     <div class="panel">
       <h2>Security</h2>
       <p class="notice">
-        Admin access is checked through Supabase authentication
+        Administrator access is verified through Supabase authentication
         and the database is_admin() function.
-        Never expose a Supabase Secret or service_role key in this file.
+        Never put a Supabase Secret or service_role key in this file.
       </p>
     </div>
 
@@ -241,13 +217,12 @@
 </footer>
 
 <script>
-  // SUPABASE PROJECT URL
+  // SUPABASE PROJECT CONFIGURATION
   const SUPABASE_URL =
     "https://murdlrtmyzauzizzojra.supabase.co";
 
-  // REPLACE THE VALUE BELOW WITH YOUR REAL PUBLISHABLE KEY
   const SUPABASE_ANON_KEY =
-    "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+    "sb_publishable_RJrANrv_vcLuVcSzDEUr0g_CD3s_PFV";
 
   const loginSection = document.getElementById("loginSection");
   const dashboard = document.getElementById("dashboard");
@@ -269,6 +244,7 @@
     loginSection.classList.add("hidden");
     dashboard.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
+
     document.getElementById("adminEmail").textContent =
       "Signed in as: " + email;
   }
@@ -285,16 +261,14 @@
     if (error) {
       await supabaseClient.auth.signOut();
       showLogin(
-        "Admin verification failed. Please check database permissions."
+        "Admin verification failed. Check database function permissions."
       );
       return;
     }
 
     if (data !== true) {
       await supabaseClient.auth.signOut();
-      showLogin(
-        "Access denied. This account is not an administrator."
-      );
+      showLogin("Access denied. This account is not an administrator.");
       return;
     }
 
@@ -302,20 +276,9 @@
   }
 
   async function initialize() {
-    if (
-      !SUPABASE_ANON_KEY ||
-      SUPABASE_ANON_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
-    ) {
-      showLogin(
-        "Please add your Supabase Publishable Key in admin.html."
-      );
-      loginBtn.disabled = true;
-      return;
-    }
-
     try {
       if (!window.supabase) {
-        showLogin("Supabase library could not load. Check your internet connection.");
+        showLogin("Supabase library failed to load. Check your internet.");
         return;
       }
 
@@ -334,17 +297,15 @@
 
       await verifyAdmin(data.session);
 
-      supabaseClient.auth.onAuthStateChange(
-        (event, session) => {
-          if (event === "SIGNED_OUT") {
-            showLogin("You have signed out.");
-          }
-
-          if (event === "SIGNED_IN" && session) {
-            setTimeout(() => verifyAdmin(session), 0);
-          }
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT") {
+          showLogin("You have signed out.");
         }
-      );
+
+        if (event === "SIGNED_IN" && session) {
+          setTimeout(() => verifyAdmin(session), 0);
+        }
+      });
 
     } catch (error) {
       showLogin("Connection error. Please refresh the page.");
@@ -375,6 +336,7 @@
     if (error) {
       message.textContent =
         "Login failed. Check your email and password.";
+
       loginBtn.disabled = false;
       loginBtn.textContent = "Sign In";
       return;
@@ -408,6 +370,7 @@
 
 </body>
 </html>
+
 
 
 
