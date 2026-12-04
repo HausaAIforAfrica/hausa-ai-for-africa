@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3B1B08">
+  <meta name="description" content="Small Business Assistant by Hausa AI for Africa.">
+  <title>Small Business Assistant | Hausa AI for Africa</title>
+
+  <style>
+    :root {
+      --brown: #3B1B08;
+      --brown2: #5A2A0E;
+      --orange: #B5541C;
+      --gold: #F2B544;
+      --cream: #FFF8F0;
+      --white: #FFFFFF;
+      --text: #33251D;
+      --muted: #806F62;
+      --border: #EADBCB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--brown);
+      color: white;
+      padding: 17px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 18px;
+      background: linear-gradient(135deg, #FFF8F0, #F8E5CE);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #F2B54433;
+      color: var(--brown);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: var(--brown);
+      font-size: clamp(27px, 6vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .intro, .feature, .request {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(59,27,8,.04);
+    }
+
+    .intro {
+      margin-bottom: 30px;
+    }
+
+    .intro h2, .request h2 {
+      color: var(--brown);
+      margin-bottom: 9px;
+    }
+
+    .intro p, .feature p, .request > p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--brown);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .feature .icon {
+      font-size: 29px;
+      margin-bottom: 9px;
+    }
+
+    .feature h3 {
+      color: var(--brown);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .request {
+      margin-bottom: 25px;
+    }
+
+    .request > p {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+      margin-bottom: 15px;
+      background: white;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: bold;
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      margin-top: 17px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #FFF4DA;
+      border: 1px solid #F2D28D;
+      color: #68430C;
+      font-size: 13px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mission {
+      background: #F5E6D7;
+      padding: 30px 18px;
+      border-radius: 15px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .mission h2 {
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .mission p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 45px;
+      background: var(--brown);
+      color: #F5E6D7;
+      text-align: center;
+      padding: 24px 15px;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media(max-width: 500px) {
+      header {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">HAUSA AI FOR AFRICA</div>
+    <a class="back" href="index.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <span class="tag">BUSINESS INNOVATION</span>
+    <h1>Small Business Assistant</h1>
+    <p>
+      Helping African entrepreneurs learn, plan,
+      manage and grow their businesses through
+      accessible AI-powered support.
+    </p>
+  </section>
+
+  <main>
+
+    <section class="intro">
+      <h2>Welcome to Small Business Assistant</h2>
+      <p>
+        Whether you are starting a small business or
+        managing an existing one, this platform is being
+        developed to provide useful business knowledge,
+        practical guidance and learning resources in
+        Hausa and English.
+      </p>
+    </section>
+
+    <h2 class="section-title">Explore Business Support</h2>
+
+    <section class="feature-grid">
+
+      <article class="feature">
+        <div class="icon">📋</div>
+        <h3>Business Planning</h3>
+        <p>
+          Learn how to organize business ideas,
+          identify goals and prepare business plans.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">📢</div>
+        <h3>Marketing and Promotion</h3>
+        <p>
+          Explore marketing strategies, advertising
+          and social media promotion.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">🤝</div>
+        <h3>Customer Service</h3>
+        <p>
+          Learn how to communicate professionally
+          and build good customer relationships.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">💰</div>
+        <h3>Financial Literacy</h3>
+        <p>
+          Understand basic budgeting, record keeping,
+          revenue and business expenses.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">🛒</div>
+        <h3>Sales Management</h3>
+        <p>
+          Learn about product management, sales
+          records and customer needs.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">📈</div>
+        <h3>Business Growth</h3>
+        <p>
+          Discover ways to improve services,
+          build skills and grow responsibly.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">💻</div>
+        <h3>Digital Business</h3>
+        <p>
+          Explore online services, digital tools
+          and opportunities for small businesses.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">🌍</div>
+        <h3>African Entrepreneurship</h3>
+        <p>
+          Support local innovation, entrepreneurship
+          and business development across Africa.
+        </p>
+      </article>
+
+    </section>
+
+    <h2 class="section-title">Ask a Business Question</h2>
+
+    <section class="request">
+      <h2>How Can We Help Your Business?</h2>
+      <p>
+        Select your preferred language and business
+        topic, then prepare your question.
+      </p>
+
+      <form>
+
+        <label for="language">Preferred Language</label>
+        <select id="language" disabled>
+          <option>Hausa</option>
+          <option>English</option>
+        </select>
+
+        <label for="business-type">Business Category</label>
+        <select id="business-type" disabled>
+          <option>Choose business category</option>
+          <option>Retail and Trading</option>
+          <option>Printing and Graphics Design</option>
+          <option>Agriculture</option>
+          <option>Technology and Online Services</option>
+          <option>Fashion and Beauty</option>
+          <option>Food and Catering</option>
+          <option>Other Business</option>
+        </select>
+
+        <label for="business-name">Business Name (Optional)</label>
+        <input
+          type="text"
+          id="business-name"
+          placeholder="Enter your business name"
+          disabled
+        >
+
+        <label for="question">Your Business Question</label>
+        <textarea
+          id="question"
+          placeholder="Rubuta tambayarka game da kasuwancinka a nan..."
+          disabled
+        ></textarea>
+
+        <button type="button" disabled>
+          Submit Question — Coming Soon
+        </button>
+
+      </form>
+
+      <div class="notice">
+        <strong>Small Business Assistant – Integration Pending</strong>
+        This page is currently an interface preview.
+        Live AI business guidance and interactive services
+        will be available after secure AI integration.
+      </div>
+    </section>
+
+    <section class="mission">
+      <h2>Our Business Mission</h2>
+      <p>
+        We aim to make useful business knowledge and
+        digital opportunities more accessible to African
+        entrepreneurs, especially those who prefer
+        communicating in local languages.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>HAUSA AI FOR AFRICA</strong></p>
+    <p>Empowering Africa Through AI</p>
+    <p>© 2026 Hausa AI for Africa. All rights reserved.</p>
+    <p><a href="index.html">Return to Homepage</a></p>
+  </footer>
+
+</body>
+</html>
