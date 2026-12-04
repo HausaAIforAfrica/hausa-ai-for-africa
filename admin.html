@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#3B1B08">
-  <title>HAUSA AI FOR AFRICA | Admin Dashboard</title>
+  <title>HAUSA AI FOR AFRICA - Admin Dashboard</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -139,7 +139,6 @@
 
 <main>
 
-  <!-- ADMIN LOGIN -->
   <section id="loginSection" class="panel login">
     <h1>Admin Login</h1>
     <p>Sign in with your authorized administrator account.</p>
@@ -167,7 +166,6 @@
     <p id="message" role="alert"></p>
   </section>
 
-  <!-- ADMIN DASHBOARD -->
   <section id="dashboard" class="hidden">
 
     <div class="panel">
@@ -247,7 +245,7 @@
   const SUPABASE_URL =
     "https://murdlrtmyzauzizzojra.supabase.co";
 
-  // PASTE YOUR SUPABASE PUBLISHABLE KEY BETWEEN THESE QUOTES
+  // REPLACE THE VALUE BELOW WITH YOUR REAL PUBLISHABLE KEY
   const SUPABASE_ANON_KEY =
     "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
@@ -287,14 +285,16 @@
     if (error) {
       await supabaseClient.auth.signOut();
       showLogin(
-        "Admin verification failed. Please check the database function and try again."
+        "Admin verification failed. Please check database permissions."
       );
       return;
     }
 
     if (data !== true) {
       await supabaseClient.auth.signOut();
-      showLogin("Access denied. This account is not an administrator.");
+      showLogin(
+        "Access denied. This account is not an administrator."
+      );
       return;
     }
 
@@ -304,8 +304,7 @@
   async function initialize() {
     if (
       !SUPABASE_ANON_KEY ||
-      SUPABASE_ANON_KEY === "PASTEconst SUPABASE_ANON_KEY =
-  "sb_publishable_ABC123...";
+      SUPABASE_ANON_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
     ) {
       showLogin(
         "Please add your Supabase Publishable Key in admin.html."
@@ -315,6 +314,11 @@
     }
 
     try {
+      if (!window.supabase) {
+        showLogin("Supabase library could not load. Check your internet connection.");
+        return;
+      }
+
       supabaseClient = window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_ANON_KEY
@@ -324,7 +328,7 @@
         await supabaseClient.auth.getSession();
 
       if (error) {
-        showLogin("Unable to check your login session. Refresh and try again.");
+        showLogin("Unable to check login session. Please refresh.");
         return;
       }
 
@@ -370,7 +374,7 @@
 
     if (error) {
       message.textContent =
-        "Login failed. Please check your email and password.";
+        "Login failed. Check your email and password.";
       loginBtn.disabled = false;
       loginBtn.textContent = "Sign In";
       return;
@@ -403,6 +407,7 @@
 </script>
 
 </body>
-  </html>
+</html>
+
 
 
