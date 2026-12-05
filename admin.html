@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#3B1B08">
 <title>HAUSA AI FOR AFRICA | Admin</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -76,7 +75,6 @@ button:disabled {opacity:.6;cursor:not-allowed}
   line-height:1.6;
   overflow-wrap:anywhere;
   color:#a12c18;
-  text-align:center;
 }
 .success {color:#19713a!important}
 .grid {
@@ -116,10 +114,8 @@ footer {
   <form id="loginForm">
     <input id="email" type="email"
       placeholder="Admin email" autocomplete="username" required>
-
     <input id="password" type="password"
       placeholder="Password" autocomplete="current-password" required>
-
     <button id="loginBtn" type="submit">Sign In</button>
   </form>
 
@@ -130,15 +126,12 @@ footer {
 
 <section id="forgotSection" class="panel login hidden">
   <h2>Reset Your Password</h2>
-  <p>Enter your registered email address. We will send you a password reset link.</p>
+  <p>Enter your registered email address.</p>
 
   <form id="forgotForm">
     <input id="resetEmail" type="email"
       placeholder="Your registered email" required>
-
-    <button id="sendResetBtn" type="submit">
-      Send Reset Link
-    </button>
+    <button id="sendResetBtn" type="submit">Send Reset Link</button>
   </form>
 
   <button id="backLoginBtn" class="link" type="button">
@@ -148,7 +141,7 @@ footer {
 
 <section id="newPasswordSection" class="panel login hidden">
   <h2>Create New Password</h2>
-  <p>Enter and confirm your new password.</p>
+  <p>Enter your new password below.</p>
 
   <form id="newPasswordForm">
     <input id="newPassword" type="password"
@@ -166,7 +159,6 @@ footer {
 </section>
 
 <section id="dashboard" class="hidden">
-
   <div class="panel">
     <h2>Welcome to Admin Dashboard</h2>
     <p>You are signed in as an administrator.</p>
@@ -195,7 +187,6 @@ footer {
     <p>Platform Settings — Coming next</p>
     <p>Reports and Feedback — Coming next</p>
   </div>
-
 </section>
 
 <p id="message" role="status" aria-live="polite"></p>
@@ -219,8 +210,8 @@ const client = window.supabase.createClient(
   SUPABASE_ANON_KEY,
   {
     auth: {
-      flowType: "implicit",
-      detectSessionInUrl: true,
+      flowType: "pkce",
+      detectSessionInUrl: false,
       persistSession: true,
       autoRefreshToken: true
     }
@@ -235,6 +226,7 @@ const message = document.getElementById("message");
 const logoutBtn = document.getElementById("logoutBtn");
 
 let recoveryMode = false;
+let initializing = true;
 
 function showMessage(text, success = false) {
   message.textContent = text;
@@ -257,10 +249,8 @@ function showLogin() {
 function showForgot() {
   hideAll();
   forgotSection.classList.remove("hidden");
-
   document.getElementById("resetEmail").value =
     document.getElementById("email").value.trim();
-
   showMessage("");
 }
 
@@ -268,7 +258,7 @@ function showNewPassword() {
   recoveryMode = true;
   hideAll();
   newPasswordSection.classList.remove("hidden");
-  showMessage("Enter your new password.");
+  showMessage("Recovery verified. Enter your new password.", true);
 }
 
 async function checkAdmin(session) {
@@ -282,7 +272,6 @@ async function checkAdmin(session) {
   if (error || data !== true) {
     await client.auth.signOut();
     showLogin();
-
     showMessage(
       "Administrator verification failed: " +
       (error ? error.message : "Access denied.")
@@ -300,8 +289,8 @@ async function checkAdmin(session) {
   showMessage("");
 }
 
-// Listen for password recovery before initializing the page.
-client.auth.onAuthStateChange((event, session) => {
+// AUTH STATE LISTENER
+client.auth.onAuthStateChange(async (event, session) => {
   if (event === "PASSWORD_RECOVERY") {
     showNewPassword();
   }
@@ -336,13 +325,8 @@ document.getElementById("loginForm").addEventListener(
 );
 
 // FORGOT PASSWORD
-document.getElementById("forgotBtn").addEventListener(
-  "click", showForgot
-);
-
-document.getElementById("backLoginBtn").addEventListener(
-  "click", showLogin
-);
+document.getElementById("forgotBtn").addEventListener("click", showForgot);
+document.getElementById("backLoginBtn").addEventListener("click", showLogin);
 
 // SEND RESET EMAIL
 document.getElementById("forgotForm").addEventListener(
@@ -355,18 +339,15 @@ document.getElementById("forgotForm").addEventListener(
     button.disabled = true;
     button.textContent = "Sending...";
 
-    const { error } = await client.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: window.location.origin + "/admin.html"
-      }
-    );
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/admin.html"
+    });
 
     if (error) {
       showMessage("Reset error: " + error.message);
     } else {
       showMessage(
-        "Password reset email sent. Check your inbox and spam folder.",
+        "Reset email sent. Check your inbox and spam folder.",
         true
       );
     }
@@ -376,37 +357,82 @@ document.getElementById("forgotForm").addEventListener(
   }
 );
 
-// INITIALIZE AUTH AND CHECK RECOVERY URL
+// HANDLE PKCE RECOVERY CODE
 async function initialize() {
-  const hash = window.location.hash || "";
-  const params = new URLSearchParams(hash.replace(/^#/, ""));
+  const url = new URL(window.location.href);
+  const code = url.searchParams.get("code");
+  const hashParams = new URLSearchParams(
+    url.hash.replace(/^#/, "")
+  );
 
-  const isRecovery =
-    params.get("type") === "recovery" ||
-    new URLSearchParams(window.location.search).get("type") === "recovery";
+  const hashError = hashParams.get("error_description") ||
+                    hashParams.get("error");
+
+  if (hashError) {
+    showLogin();
+    showMessage(
+      "Recovery link error: " +
+      hashError.replace(/\+/g, " ")
+    );
+    return;
+  }
+
+  if (code) {
+    showMessage("Verifying password recovery link...", true);
+
+    const { data, error } =
+      await client.auth.exchangeCodeForSession(code);
+
+    if (error) {
+      showLogin();
+      showMessage(
+        "Recovery verification failed: " + error.message
+      );
+      return;
+    }
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+
+    showNewPassword();
+    return;
+  }
+
+  // Support implicit-flow recovery links if Supabase returns tokens in hash.
+  const accessToken = hashParams.get("access_token");
+  const refreshToken = hashParams.get("refresh_token");
+  const hashType = hashParams.get("type");
+
+  if (accessToken && refreshToken && hashType === "recovery") {
+    const { data, error } = await client.auth.setSession({
+      access_token: accessToken,
+      refresh_token: refreshToken
+    });
+
+    if (error) {
+      showLogin();
+      showMessage("Recovery session error: " + error.message);
+      return;
+    }
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+
+    showNewPassword();
+    return;
+  }
 
   const { data, error } = await client.auth.getSession();
 
   if (error) {
     showLogin();
     showMessage("Session error: " + error.message);
-    return;
-  }
-
-  if (isRecovery) {
-    if (data.session) {
-      showNewPassword();
-    } else {
-      showLogin();
-      showMessage(
-        "Recovery session not detected. Please request a new password reset email."
-      );
-    }
-    return;
-  }
-
-  if (recoveryMode) {
-    showNewPassword();
     return;
   }
 
@@ -446,14 +472,11 @@ document.getElementById("newPasswordForm").addEventListener(
     if (error) {
       showMessage("Password update error: " + error.message);
     } else {
-      showMessage(
-        "Your password has been updated successfully.",
-        true
-      );
+      recoveryMode = false;
 
       await client.auth.signOut();
 
-      recoveryMode = false;
+      document.getElementById("newPasswordForm").reset();
 
       window.history.replaceState(
         {},
@@ -461,10 +484,7 @@ document.getElementById("newPasswordForm").addEventListener(
         window.location.pathname
       );
 
-      document.getElementById("newPasswordForm").reset();
-
       showLogin();
-
       showMessage(
         "Password updated successfully. Sign in with your new password.",
         true
@@ -492,7 +512,8 @@ initialize();
 </script>
 
 </body>
-</html>
+                         </html>
+
 
 
 
