@@ -2,376 +2,454 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#3B1B08">
-  <title>HAUSA AI FOR AFRICA | Admin Dashboard</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3B1B08">
+<title>HAUSA AI FOR AFRICA | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <style>
-    :root {
-      --brown: #3B1B08;
-      --orange: #B5541C;
-      --gold: #F2B544;
-      --cream: #FFF8F0;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--cream);
-      color: var(--brown);
-    }
-
-    header {
-      background: var(--brown);
-      color: white;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    header h2 { margin: 0; font-size: 19px; }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    .panel {
-      background: white;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 3px 15px #3b1b0812;
-      margin-bottom: 20px;
-    }
-
-    .login {
-      max-width: 480px;
-      margin: 55px auto;
-    }
-
-    input {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      margin: 12px 0;
-      border: 1px solid #d8c9bd;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    button {
-      background: var(--orange);
-      color: white;
-      border: 0;
-      border-radius: 8px;
-      padding: 13px 18px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
-    .hidden { display: none !important; }
-
-    #message {
-      color: #a12c18;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 15px;
-    }
-
-    .stat {
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      border-left: 5px solid var(--gold);
-      box-shadow: 0 2px 10px #3b1b0810;
-    }
-
-    .stat h3 { font-size: 15px; margin: 0 0 10px; }
-    .stat strong { font-size: 25px; }
-
-    .notice { color: #76513b; line-height: 1.6; }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #765b49;
-    }
-
-    @media (max-width: 600px) {
-      main { padding: 14px; }
-      .login { margin: 35px auto; }
-      .panel { padding: 20px; }
-      header h2 { font-size: 17px; }
-    }
-  </style>
+<style>
+:root {
+  --brown:#3B1B08;
+  --orange:#B5541C;
+  --gold:#F2B544;
+  --cream:#FFF8F0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--brown);
+}
+header {
+  background:var(--brown);
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+main {
+  max-width:850px;
+  margin:35px auto;
+  padding:15px;
+}
+.panel {
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 3px 15px #3b1b0812;
+  margin-bottom:20px;
+}
+.login {max-width:480px;margin:35px auto}
+input {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  border:1px solid #d8c9bd;
+  border-radius:8px;
+  font-size:16px;
+}
+button {
+  background:var(--orange);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:13px 18px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px 5px 0;
+}
+button:disabled {opacity:.6}
+.link {
+  background:transparent;
+  color:var(--orange);
+  padding:8px 0;
+}
+.hidden {display:none!important}
+#message {
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  color:#a12c18;
+}
+.success {color:#19713a!important}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:15px;
+}
+.stat {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  border-left:5px solid var(--gold);
+}
+.stat h3 {font-size:15px}
+.stat strong {font-size:25px}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#765b49;
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <h2>🌍 HAUSA AI FOR AFRICA — ADMIN</h2>
-  <button id="logoutBtn" class="hidden" type="button">Logout</button>
+  <button id="logoutBtn" class="hidden">Logout</button>
 </header>
 
 <main>
 
-  <section id="loginSection" class="panel login">
-    <h1>Admin Login</h1>
-    <p>Sign in with your authorized administrator account.</p>
+<!-- LOGIN -->
+<section id="loginSection" class="panel login">
+  <h2>Admin Login</h2>
+  <p>Sign in with your administrator account.</p>
 
-    <form id="loginForm">
-      <input
-        id="email"
-        type="email"
-        placeholder="Admin email"
-        autocomplete="username"
-        required
-      >
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Admin email" required>
+    <input id="password" type="password"
+      placeholder="Password" required>
+    <button id="loginBtn" type="submit">Sign In</button>
+  </form>
 
-      <input
-        id="password"
-        type="password"
-        placeholder="Password"
-        autocomplete="current-password"
-        required
-      >
+  <button id="forgotBtn" class="link" type="button">
+    Forgot Password?
+  </button>
+</section>
 
-      <button id="loginBtn" type="submit">Sign In</button>
-    </form>
+<!-- FORGOT PASSWORD -->
+<section id="forgotSection" class="panel login hidden">
+  <h2>Reset Your Password</h2>
+  <p>Enter your registered email address. We will send you a password reset link.</p>
 
-    <p id="message" role="alert"></p>
-  </section>
+  <form id="forgotForm">
+    <input id="resetEmail" type="email"
+      placeholder="Your registered email" required>
+    <button id="sendResetBtn" type="submit">
+      Send Reset Link
+    </button>
+  </form>
 
-  <section id="dashboard" class="hidden">
+  <button id="backLoginBtn" class="link" type="button">
+    Back to Login
+  </button>
+</section>
 
-    <div class="panel">
-      <h2>Welcome to Admin Dashboard</h2>
-      <p class="notice">
-        You are signed in with an authorized administrator account.
-      </p>
-      <p id="adminEmail"></p>
-    </div>
+<!-- NEW PASSWORD -->
+<section id="newPasswordSection" class="panel login hidden">
+  <h2>Create New Password</h2>
+  <p>Enter your new password below.</p>
 
-    <h2>Platform Overview</h2>
+  <form id="newPasswordForm">
+    <input id="newPassword" type="password"
+      placeholder="New password (minimum 8 characters)"
+      minlength="8" required>
 
-    <div class="grid">
-      <div class="stat"><h3>Users</h3><strong>—</strong></div>
-      <div class="stat"><h3>Opportunities</h3><strong>—</strong></div>
-      <div class="stat"><h3>Community Requests</h3><strong>—</strong></div>
-      <div class="stat"><h3>Education Questions</h3><strong>—</strong></div>
-      <div class="stat"><h3>Business Requests</h3><strong>—</strong></div>
-      <div class="stat"><h3>Feedback</h3><strong>—</strong></div>
-    </div>
+    <input id="confirmPassword" type="password"
+      placeholder="Confirm new password"
+      minlength="8" required>
 
-    <div class="panel" style="margin-top:22px">
-      <h2>Management Modules</h2>
-      <p>Opportunities Management — Coming next</p>
-      <p>Community Requests — Coming next</p>
-      <p>Education Questions — Coming next</p>
-      <p>Business Requests — Coming next</p>
-      <p>User Management — Coming next</p>
-      <p>Language Management — Coming next</p>
-      <p>Platform Settings — Coming next</p>
-      <p>Reports and Feedback — Coming next</p>
-    </div>
+    <button id="savePasswordBtn" type="submit">
+      Save New Password
+    </button>
+  </form>
+</section>
 
-    <div class="panel">
-      <h2>Security</h2>
-      <p class="notice">
-        Admin access is checked through Supabase authentication
-        and the database is_admin() function.
-      </p>
-    </div>
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
 
-  </section>
+  <div class="panel">
+    <h2>Welcome to Admin Dashboard</h2>
+    <p>You are signed in as an administrator.</p>
+    <p id="adminEmail"></p>
+  </div>
+
+  <h2>Platform Overview</h2>
+
+  <div class="grid">
+    <div class="stat"><h3>Users</h3><strong>—</strong></div>
+    <div class="stat"><h3>Opportunities</h3><strong>—</strong></div>
+    <div class="stat"><h3>Community Requests</h3><strong>—</strong></div>
+    <div class="stat"><h3>Education Questions</h3><strong>—</strong></div>
+    <div class="stat"><h3>Business Requests</h3><strong>—</strong></div>
+    <div class="stat"><h3>Feedback</h3><strong>—</strong></div>
+  </div>
+
+  <div class="panel">
+    <h2>Management Modules</h2>
+    <p>Opportunities Management — Coming next</p>
+    <p>Community Requests — Coming next</p>
+    <p>Education Questions — Coming next</p>
+    <p>Business Requests — Coming next</p>
+    <p>User Management — Coming next</p>
+    <p>Language Management — Coming next</p>
+    <p>Platform Settings — Coming next</p>
+    <p>Reports and Feedback — Coming next</p>
+  </div>
+
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
 
 </main>
 
 <footer>
-  © 2026 HAUSA AI FOR AFRICA |
-  AI for Every African, in Every Language.
+© 2026 HAUSA AI FOR AFRICA |
+AI for Every African, in Every Language.
 </footer>
 
 <script>
-  // SUPABASE CONFIGURATION
-  const SUPABASE_URL =
-    "https://murdlrtmyzauzizzojra.supabase.co";
+const SUPABASE_URL =
+  "https://murdlrtmyzauzizzojra.supabase.co";
 
-  // Public Publishable Key
-  const SUPABASE_ANON_KEY =
-    "sb_publishable_RJrANrv_vcLuVcSzDEUr0g_CD3s_PFV";
+const SUPABASE_ANON_KEY =
+  "sb_publishable_RJrANrv_vcLuVcSzDEUr0g_CD3s_PFV";
 
-  const loginSection = document.getElementById("loginSection");
-  const dashboard = document.getElementById("dashboard");
-  const loginForm = document.getElementById("loginForm");
-  const loginBtn = document.getElementById("loginBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const message = document.getElementById("message");
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
-  let supabaseClient = null;
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const newPasswordSection = document.getElementById("newPasswordSection");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const logoutBtn = document.getElementById("logoutBtn");
 
-  function showLogin(text = "") {
-    loginSection.classList.remove("hidden");
-    dashboard.classList.add("hidden");
-    logoutBtn.classList.add("hidden");
-    message.textContent = text;
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.className = success ? "success" : "";
+}
+
+function hideAll() {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.add("hidden");
+  newPasswordSection.classList.add("hidden");
+  dashboard.classList.add("hidden");
+  logoutBtn.classList.add("hidden");
+}
+
+function showLogin() {
+  hideAll();
+  loginSection.classList.remove("hidden");
+}
+
+function showForgot() {
+  hideAll();
+  forgotSection.classList.remove("hidden");
+  document.getElementById("resetEmail").value =
+    document.getElementById("email").value.trim();
+  showMessage("");
+}
+
+function showNewPassword() {
+  hideAll();
+  newPasswordSection.classList.remove("hidden");
+  showMessage("Enter your new password.");
+}
+
+async function checkAdmin(session) {
+  if (!session) {
+    showLogin();
+    return;
   }
 
-  function showDashboard(email) {
-    loginSection.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    logoutBtn.classList.remove("hidden");
+  const { data, error } = await client.rpc("is_admin");
 
-    document.getElementById("adminEmail").textContent =
-      "Signed in as: " + email;
+  if (error || data !== true) {
+    await client.auth.signOut();
+    showLogin();
+    showMessage(
+      "Administrator verification failed: " +
+      (error ? error.message : "Access denied.")
+    );
+    return;
   }
 
-  async function verifyAdmin(session) {
-    if (!session) {
-      showLogin();
-      return;
-    }
+  hideAll();
+  dashboard.classList.remove("hidden");
+  logoutBtn.classList.remove("hidden");
 
-    const { data, error } =
-      await supabaseClient.rpc("is_admin");
+  document.getElementById("adminEmail").textContent =
+    "Signed in as: " + session.user.email;
 
-    if (error) {
-      await supabaseClient.auth.signOut();
-      showLogin("Admin verification error: " + error.message);
-      return;
-    }
+  showMessage("");
+}
 
-    if (data !== true) {
-      await supabaseClient.auth.signOut();
-      showLogin("Access denied: this account is not an administrator.");
-      return;
-    }
-
-    showDashboard(session.user.email);
-  }
-
-  async function initialize() {
-    try {
-      if (!window.supabase) {
-        showLogin("Supabase library failed to load. Check your internet connection.");
-        return;
-      }
-
-      supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-      );
-
-      const { data, error } =
-        await supabaseClient.auth.getSession();
-
-      if (error) {
-        showLogin("Session error: " + error.message);
-        return;
-      }
-
-      await verifyAdmin(data.session);
-
-      supabaseClient.auth.onAuthStateChange(
-        (event, session) => {
-          if (event === "SIGNED_OUT") {
-            showLogin("You have signed out.");
-          }
-
-          if (event === "SIGNED_IN" && session) {
-            setTimeout(() => verifyAdmin(session), 0);
-          }
-        }
-      );
-
-    } catch (error) {
-      showLogin("Application error: " + error.message);
-    }
-  }
-
-  loginForm.addEventListener("submit", async (event) => {
+// LOGIN
+document.getElementById("loginForm").addEventListener(
+  "submit", async (event) => {
     event.preventDefault();
 
-    if (!supabaseClient) {
-      showLogin("Supabase connection is not ready. Refresh the page.");
+    const button = document.getElementById("loginBtn");
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const { data, error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      showMessage("Login error: " + error.message);
+    } else {
+      await checkAdmin(data.session);
+    }
+
+    button.disabled = false;
+    button.textContent = "Sign In";
+  }
+);
+
+// OPEN FORGOT PASSWORD
+document.getElementById("forgotBtn").addEventListener(
+  "click", showForgot
+);
+
+document.getElementById("backLoginBtn").addEventListener(
+  "click", showLogin
+);
+
+// SEND PASSWORD RESET EMAIL
+document.getElementById("forgotForm").addEventListener(
+  "submit", async (event) => {
+    event.preventDefault();
+
+    const button = document.getElementById("sendResetBtn");
+    const email = document.getElementById("resetEmail").value.trim();
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    const { error } = await client.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: window.location.origin + "/admin.html"
+      }
+    );
+
+    if (error) {
+      showMessage("Reset error: " + error.message);
+    } else {
+      showMessage(
+        "If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.",
+        true
+      );
+    }
+
+    button.disabled = false;
+    button.textContent = "Send Reset Link";
+  }
+);
+
+// HANDLE PASSWORD RECOVERY
+client.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    showNewPassword();
+  }
+});
+
+// CHECK EXISTING SESSION AND RECOVERY LINK
+async function initialize() {
+  const { data, error } = await client.auth.getSession();
+
+  if (error) {
+    showLogin();
+    showMessage("Session error: " + error.message);
+    return;
+  }
+
+  const hash = window.location.hash;
+  const isRecovery =
+    hash.includes("type=recovery") ||
+    new URLSearchParams(window.location.search).get("mode") === "reset";
+
+  if (isRecovery && data.session) {
+    showNewPassword();
+    return;
+  }
+
+  if (data.session) {
+    await checkAdmin(data.session);
+  } else {
+    showLogin();
+  }
+}
+
+// SAVE NEW PASSWORD
+document.getElementById("newPasswordForm").addEventListener(
+  "submit", async (event) => {
+    event.preventDefault();
+
+    const password = document.getElementById("newPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password.length < 8) {
+      showMessage("Password must contain at least 8 characters.");
       return;
     }
 
-    loginBtn.disabled = true;
-    loginBtn.textContent = "Signing in...";
-    message.textContent = "";
-
-    const email =
-      document.getElementById("email").value.trim();
-
-    const password =
-      document.getElementById("password").value;
-
-    try {
-      const { data, error } =
-        await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
-
-      if (error) {
-        message.textContent = "Login error: " + error.message;
-        return;
-      }
-
-      await verifyAdmin(data.session);
-
-    } catch (error) {
-      message.textContent =
-        "Connection error: " + error.message;
-
-    } finally {
-      loginBtn.disabled = false;
-      loginBtn.textContent = "Sign In";
+    if (password !== confirm) {
+      showMessage("The two passwords do not match.");
+      return;
     }
-  });
 
-  logoutBtn.addEventListener("click", async () => {
-    if (!supabaseClient) return;
+    const button = document.getElementById("savePasswordBtn");
+    button.disabled = true;
+    button.textContent = "Saving...";
 
-    logoutBtn.disabled = true;
-
-    const { error } =
-      await supabaseClient.auth.signOut();
-
-    logoutBtn.disabled = false;
+    const { error } = await client.auth.updateUser({
+      password: password
+    });
 
     if (error) {
-      showLogin("Logout error: " + error.message);
+      showMessage("Password update error: " + error.message);
     } else {
-      showLogin("You have signed out.");
-    }
-  });
+      showMessage(
+        "Your password has been updated successfully. Please sign in with your new password.",
+        true
+      );
 
-  initialize();
+      await client.auth.signOut();
+      window.history.replaceState({}, document.title, "/admin.html");
+      showLogin();
+      showMessage("Password updated. You can now sign in with your new password.", true);
+    }
+
+    button.disabled = false;
+    button.textContent = "Save New Password";
+  }
+);
+
+// LOGOUT
+logoutBtn.addEventListener("click", async () => {
+  const { error } = await client.auth.signOut();
+
+  if (error) {
+    showMessage("Logout error: " + error.message);
+  } else {
+    showLogin();
+    showMessage("You have signed out.", true);
+  }
+});
+
+initialize();
 </script>
 
 </body>
 </html>
+
 
 
 
