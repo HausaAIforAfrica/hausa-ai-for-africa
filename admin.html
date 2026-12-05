@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#3B1B08">
   <title>HAUSA AI FOR AFRICA | Admin Dashboard</title>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -31,8 +30,8 @@
       color: white;
       padding: 18px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -88,7 +87,7 @@
 
     #message {
       color: #a12c18;
-      line-height: 1.5;
+      line-height: 1.6;
       overflow-wrap: anywhere;
     }
 
@@ -109,10 +108,7 @@
     .stat h3 { font-size: 15px; margin: 0 0 10px; }
     .stat strong { font-size: 25px; }
 
-    .notice {
-      color: #76513b;
-      line-height: 1.6;
-    }
+    .notice { color: #76513b; line-height: 1.6; }
 
     footer {
       text-align: center;
@@ -201,9 +197,8 @@
     <div class="panel">
       <h2>Security</h2>
       <p class="notice">
-        Administrator access is verified through Supabase authentication
+        Admin access is checked through Supabase authentication
         and the database is_admin() function.
-        Never put a Supabase Secret or service_role key in this file.
       </p>
     </div>
 
@@ -217,10 +212,11 @@
 </footer>
 
 <script>
-  // SUPABASE PROJECT CONFIGURATION
+  // SUPABASE CONFIGURATION
   const SUPABASE_URL =
     "https://murdlrtmyzauzizzojra.supabase.co";
 
+  // Public Publishable Key
   const SUPABASE_ANON_KEY =
     "sb_publishable_RJrANrv_vcLuVcSzDEUr0g_CD3s_PFV";
 
@@ -260,15 +256,13 @@
 
     if (error) {
       await supabaseClient.auth.signOut();
-      showLogin(
-        "Admin verification failed. Check database function permissions."
-      );
+      showLogin("Admin verification error: " + error.message);
       return;
     }
 
     if (data !== true) {
       await supabaseClient.auth.signOut();
-      showLogin("Access denied. This account is not an administrator.");
+      showLogin("Access denied: this account is not an administrator.");
       return;
     }
 
@@ -278,7 +272,7 @@
   async function initialize() {
     try {
       if (!window.supabase) {
-        showLogin("Supabase library failed to load. Check your internet.");
+        showLogin("Supabase library failed to load. Check your internet connection.");
         return;
       }
 
@@ -291,31 +285,36 @@
         await supabaseClient.auth.getSession();
 
       if (error) {
-        showLogin("Unable to check login session. Please refresh.");
+        showLogin("Session error: " + error.message);
         return;
       }
 
       await verifyAdmin(data.session);
 
-      supabaseClient.auth.onAuthStateChange((event, session) => {
-        if (event === "SIGNED_OUT") {
-          showLogin("You have signed out.");
-        }
+      supabaseClient.auth.onAuthStateChange(
+        (event, session) => {
+          if (event === "SIGNED_OUT") {
+            showLogin("You have signed out.");
+          }
 
-        if (event === "SIGNED_IN" && session) {
-          setTimeout(() => verifyAdmin(session), 0);
+          if (event === "SIGNED_IN" && session) {
+            setTimeout(() => verifyAdmin(session), 0);
+          }
         }
-      });
+      );
 
     } catch (error) {
-      showLogin("Connection error. Please refresh the page.");
+      showLogin("Application error: " + error.message);
     }
   }
 
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (!supabaseClient) return;
+    if (!supabaseClient) {
+      showLogin("Supabase connection is not ready. Refresh the page.");
+      return;
+    }
 
     loginBtn.disabled = true;
     loginBtn.textContent = "Signing in...";
@@ -327,25 +326,28 @@
     const password =
       document.getElementById("password").value;
 
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+    try {
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
 
-    if (error) {
+      if (error) {
+        message.textContent = "Login error: " + error.message;
+        return;
+      }
+
+      await verifyAdmin(data.session);
+
+    } catch (error) {
       message.textContent =
-        "Login failed. Check your email and password.";
+        "Connection error: " + error.message;
 
+    } finally {
       loginBtn.disabled = false;
       loginBtn.textContent = "Sign In";
-      return;
     }
-
-    await verifyAdmin(data.session);
-
-    loginBtn.disabled = false;
-    loginBtn.textContent = "Sign In";
   });
 
   logoutBtn.addEventListener("click", async () => {
@@ -359,7 +361,7 @@
     logoutBtn.disabled = false;
 
     if (error) {
-      alert("Logout failed. Please try again.");
+      showLogin("Logout error: " + error.message);
     } else {
       showLogin("You have signed out.");
     }
@@ -370,6 +372,7 @@
 
 </body>
 </html>
+
 
 
 
