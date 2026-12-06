@@ -5,448 +5,637 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#3B1B08">
-  <meta name="description" content="Discover jobs, scholarships, grants, training and opportunities across Africa.">
+  <meta name="description" content="Discover jobs, scholarships, grants, training and opportunities worldwide.">
   <title>Opportunities Hub | Hausa AI for Africa</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
-      --brown: #3B1B08;
-      --brown2: #5A2A0E;
-      --orange: #B5541C;
-      --gold: #F2B544;
-      --cream: #FFF8F0;
-      --white: #FFFFFF;
-      --text: #33251D;
-      --muted: #806F62;
-      --border: #EADBCB;
+      --brown:#3B1B08;
+      --brown2:#5A2A0E;
+      --orange:#B5541C;
+      --gold:#F2B544;
+      --cream:#FFF8F0;
+      --white:#FFFFFF;
+      --text:#33251D;
+      --muted:#806F62;
+      --border:#EADBCB;
+      --green:#19713a;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * {margin:0;padding:0;box-sizing:border-box}
 
     body {
-      font-family: Arial, sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.6;
+      font-family:Arial,sans-serif;
+      background:var(--cream);
+      color:var(--text);
+      line-height:1.6;
     }
 
     header {
-      background: var(--brown);
-      color: white;
-      padding: 17px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      background:var(--brown);
+      color:white;
+      padding:17px 6%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
     }
 
-    .brand {
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: bold;
-    }
+    .brand {color:var(--gold);font-size:18px;font-weight:bold}
 
     .back {
-      color: white;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,.4);
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 13px;
+      color:white;
+      text-decoration:none;
+      border:1px solid rgba(255,255,255,.4);
+      padding:8px 13px;
+      border-radius:8px;
+      font-size:13px;
     }
 
     .hero {
-      text-align: center;
-      padding: 48px 18px;
-      background: linear-gradient(135deg, #FFF8F0, #F8E5CE);
+      text-align:center;
+      padding:48px 18px;
+      background:linear-gradient(135deg,#FFF8F0,#F8E5CE);
     }
 
     .tag {
-      display: inline-block;
-      background: #F2B54433;
-      color: var(--brown);
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 14px;
+      display:inline-block;
+      background:#F2B54433;
+      color:var(--brown);
+      padding:6px 14px;
+      border-radius:30px;
+      font-size:12px;
+      font-weight:bold;
+      margin-bottom:14px;
     }
 
     h1 {
-      color: var(--brown);
-      font-size: clamp(27px, 6vw, 40px);
-      margin-bottom: 12px;
+      color:var(--brown);
+      font-size:clamp(27px,6vw,40px);
+      margin-bottom:12px;
     }
 
     .hero p {
-      max-width: 680px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 15px;
+      max-width:680px;
+      margin:auto;
+      color:var(--muted);
+      font-size:15px;
     }
 
-    main {
-      max-width: 1050px;
-      margin: 30px auto;
-      padding: 0 16px;
+    main {max-width:1100px;margin:30px auto;padding:0 16px}
+
+    .intro,.request,.opportunity-card {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:15px;
+      padding:22px;
+      box-shadow:0 6px 20px rgba(59,27,8,.04);
     }
 
-    .intro, .opportunity, .request {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(59,27,8,.04);
-    }
-
-    .intro {
-      margin-bottom: 30px;
-    }
-
-    .intro h2, .request h2 {
-      color: var(--brown);
-      margin-bottom: 9px;
-    }
-
-    .intro p, .opportunity p, .request > p {
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .intro {margin-bottom:30px}
+    .intro h2,.request h2 {color:var(--brown);margin-bottom:9px}
+    .intro p,.request>p {color:var(--muted);font-size:14px}
 
     .section-title {
-      text-align: center;
-      color: var(--brown);
-      font-size: 23px;
-      margin-bottom: 18px;
+      text-align:center;
+      color:var(--brown);
+      font-size:23px;
+      margin-bottom:18px;
     }
 
-    .opportunity-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-      margin-bottom: 35px;
+    .category-grid,.results-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:15px;
+      margin-bottom:35px;
     }
 
-    .opportunity {
-      transition: transform .2s;
+    .category {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:15px;
+      padding:20px;
     }
 
-    .opportunity:hover {
-      transform: translateY(-3px);
-    }
+    .category .icon {font-size:29px;margin-bottom:9px}
+    .category h3 {color:var(--brown);font-size:16px;margin-bottom:6px}
+    .category p {color:var(--muted);font-size:14px}
 
-    .icon {
-      font-size: 29px;
-      margin-bottom: 9px;
-    }
-
-    .opportunity h3 {
-      color: var(--brown);
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-
-    .request {
-      margin-bottom: 25px;
-    }
-
-    .request > p {
-      margin-bottom: 18px;
-    }
+    .request {margin-bottom:25px}
+    .request>p {margin-bottom:18px}
 
     label {
-      display: block;
-      color: var(--brown);
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 7px;
+      display:block;
+      color:var(--brown);
+      font-size:13px;
+      font-weight:bold;
+      margin-bottom:7px;
     }
 
-    input, select, textarea {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font: inherit;
-      margin-bottom: 15px;
-      background: white;
-      color: var(--text);
+    input,select {
+      width:100%;
+      padding:13px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      font:inherit;
+      margin-bottom:15px;
+      background:white;
+      color:var(--text);
     }
 
-    textarea {
-      min-height: 100px;
-      resize: vertical;
+    .filter-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:10px;
     }
 
-    button {
-      width: 100%;
-      background: var(--orange);
-      color: white;
-      border: none;
-      padding: 13px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: bold;
-      opacity: .65;
-      cursor: not-allowed;
+    .remote-option {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      margin-bottom:15px;
+      color:var(--brown);
     }
 
-    .notice {
-      margin-top: 17px;
-      padding: 15px;
-      border-radius: 10px;
-      background: #FFF4DA;
-      border: 1px solid #F2D28D;
-      color: #68430C;
-      font-size: 13px;
+    .remote-option input {width:auto;margin:0}
+
+    .results-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:25px 0 15px;
     }
 
-    .notice strong {
-      display: block;
-      margin-bottom: 4px;
+    .results-heading h2 {color:var(--brown);font-size:21px}
+
+    #resultCount {font-size:13px;color:var(--muted)}
+
+    .opportunity-card {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
     }
+
+    .opportunity-card h3 {color:var(--brown);font-size:18px}
+    .organization {font-weight:bold;color:var(--orange);font-size:14px}
+    .description,.eligibility {font-size:14px;color:var(--muted);white-space:pre-line}
+
+    .meta {
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+    }
+
+    .pill {
+      background:#F5E6D7;
+      color:var(--brown);
+      border-radius:20px;
+      padding:5px 9px;
+      font-size:11px;
+      font-weight:bold;
+    }
+
+    .deadline {font-size:13px;color:var(--brown2)}
+    .apply-link {
+      display:inline-block;
+      background:var(--orange);
+      color:white;
+      text-decoration:none;
+      text-align:center;
+      padding:11px 15px;
+      border-radius:8px;
+      font-size:13px;
+      font-weight:bold;
+      margin-top:auto;
+    }
+
+    .apply-link:hover {background:var(--brown2)}
+
+    .empty,.loading,.error {
+      background:white;
+      border:1px solid var(--border);
+      padding:22px;
+      border-radius:12px;
+      text-align:center;
+      color:var(--muted);
+      margin-bottom:25px;
+    }
+
+    .error {color:#a12c18;background:#fff4f0}
 
     .tips {
-      background: #F5E6D7;
-      padding: 25px;
-      border-radius: 15px;
-      margin-top: 30px;
+      background:#F5E6D7;
+      padding:25px;
+      border-radius:15px;
+      margin-top:30px;
     }
 
-    .tips h2 {
-      color: var(--brown);
-      margin-bottom: 12px;
-    }
-
-    .tips ul {
-      padding-left: 20px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tips li {
-      margin-bottom: 7px;
-    }
+    .tips h2 {color:var(--brown);margin-bottom:12px}
+    .tips ul {padding-left:20px;color:var(--muted);font-size:14px}
+    .tips li {margin-bottom:7px}
 
     footer {
-      margin-top: 45px;
-      background: var(--brown);
-      color: #F5E6D7;
-      text-align: center;
-      padding: 24px 15px;
-      font-size: 13px;
+      margin-top:45px;
+      background:var(--brown);
+      color:#F5E6D7;
+      text-align:center;
+      padding:24px 15px;
+      font-size:13px;
     }
 
-    footer a {
-      color: var(--gold);
-      text-decoration: none;
-    }
+    footer a {color:var(--gold);text-decoration:none}
 
-    @media(max-width: 500px) {
-      header {
-        padding: 15px;
-      }
-
-      .brand {
-        font-size: 15px;
-      }
+    @media(max-width:500px) {
+      header {padding:15px}
+      .brand {font-size:15px}
+      .intro,.request,.opportunity-card {padding:17px}
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <div class="brand">HAUSA AI FOR AFRICA</div>
-    <a class="back" href="index.html">← Back to Home</a>
-  </header>
+<header>
+  <div class="brand">HAUSA AI FOR AFRICA</div>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
 
-  <section class="hero">
-    <span class="tag">YOUR FUTURE STARTS HERE</span>
-    <h1>Opportunities Hub</h1>
+<section class="hero">
+  <span class="tag">YOUR FUTURE STARTS HERE</span>
+  <h1>Opportunities Hub</h1>
+  <p>
+    Discover jobs, scholarships, grants, skills training
+    and opportunities to learn, grow and succeed worldwide.
+  </p>
+</section>
+
+<main>
+
+  <section class="intro">
+    <h2>Welcome to Opportunities Hub</h2>
     <p>
-      Discover jobs, scholarships, grants, skills training
-      and other opportunities to learn, grow and succeed
-      across Africa.
+      Discover useful opportunities for students, graduates,
+      professionals and entrepreneurs. Our goal is to make
+      opportunity information easier to understand and access
+      in Hausa and English.
     </p>
   </section>
 
-  <main>
+  <h2 class="section-title">Explore Opportunities</h2>
 
-    <section class="intro">
-      <h2>Welcome to Opportunities Hub</h2>
-      <p>
-        Opportunities Hub is being developed to help
-        individuals, students, graduates and entrepreneurs
-        discover useful opportunities. Our goal is to make
-        opportunity information easier to understand and
-        access in Hausa and English.
-      </p>
-    </section>
+  <section class="category-grid">
+    <article class="category">
+      <div class="icon">💼</div>
+      <h3>Job Opportunities</h3>
+      <p>Employment, remote work and professional opportunities.</p>
+    </article>
 
-    <h2 class="section-title">Explore Opportunities</h2>
+    <article class="category">
+      <div class="icon">🎓</div>
+      <h3>Scholarships</h3>
+      <p>Academic funding and educational opportunities.</p>
+    </article>
 
-    <section class="opportunity-grid">
+    <article class="category">
+      <div class="icon">💰</div>
+      <h3>Grants and Funding</h3>
+      <p>Business funding and development support.</p>
+    </article>
 
-      <article class="opportunity">
-        <div class="icon">💼</div>
-        <h3>Job Opportunities</h3>
-        <p>
-          Discover employment information, career resources,
-          remote work and professional opportunities.
-        </p>
-      </article>
+    <article class="category">
+      <div class="icon">📚</div>
+      <h3>Skills Training</h3>
+      <p>Digital skills and professional training.</p>
+    </article>
 
-      <article class="opportunity">
-        <div class="icon">🎓</div>
-        <h3>Scholarships</h3>
-        <p>
-          Explore scholarship information, academic funding
-          and educational opportunities.
-        </p>
-      </article>
+    <article class="category">
+      <div class="icon">🏢</div>
+      <h3>Internships</h3>
+      <p>Practical work experience and internship programs.</p>
+    </article>
 
-      <article class="opportunity">
-        <div class="icon">💰</div>
-        <h3>Grants and Funding</h3>
-        <p>
-          Learn about grants, business funding programs
-          and development support opportunities.
-        </p>
-      </article>
+    <article class="category">
+      <div class="icon">🚀</div>
+      <h3>Fellowships</h3>
+      <p>Research, leadership and development programs.</p>
+    </article>
 
-      <article class="opportunity">
-        <div class="icon">📚</div>
-        <h3>Skills Training</h3>
-        <p>
-          Find information about digital skills, vocational
-          learning and professional training.
-        </p>
-      </article>
+    <article class="category">
+      <div class="icon">🤝</div>
+      <h3>Volunteer Opportunities</h3>
+      <p>Volunteering and social impact opportunities.</p>
+    </article>
 
-      <article class="opportunity">
-        <div class="icon">🏢</div>
-        <h3>Internships</h3>
-        <p>
-          Explore internship programs and opportunities
-          to gain practical work experience.
-        </p>
-      </article>
+    <article class="category">
+      <div class="icon">🌍</div>
+      <h3>International Opportunities</h3>
+      <p>Global learning and development opportunities.</p>
+    </article>
+  </section>
 
-      <article class="opportunity">
-        <div class="icon">🚀</div>
-        <h3>Entrepreneurship Programs</h3>
-        <p>
-          Discover business development programs,
-          startup support and entrepreneurship training.
-        </p>
-      </article>
+  <h2 class="section-title">Find an Opportunity</h2>
 
-      <article class="opportunity">
-        <div class="icon">🤝</div>
-        <h3>Volunteer Opportunities</h3>
-        <p>
-          Learn about volunteering, community service
-          and social impact opportunities.
-        </p>
-      </article>
+  <section class="request">
+    <h2>Search Opportunities</h2>
+    <p>Use the filters below to find opportunities that match your interests.</p>
 
-      <article class="opportunity">
-        <div class="icon">🌍</div>
-        <h3>International Opportunities</h3>
-        <p>
-          Explore international learning, exchange
-          and development opportunities.
-        </p>
-      </article>
+    <div class="filter-grid">
+      <div>
+        <label for="searchInput">Search title or organization</label>
+        <input id="searchInput" type="search" placeholder="Enter keywords">
+      </div>
 
-    </section>
-
-    <h2 class="section-title">Find an Opportunity</h2>
-
-    <section class="request">
-      <h2>What Are You Looking For?</h2>
-      <p>
-        Select your preferred opportunity category
-        and prepare your search request.
-      </p>
-
-      <form>
-
-        <label for="language">Preferred Language</label>
-        <select id="language" disabled>
-          <option>Hausa</option>
-          <option>English</option>
-        </select>
-
-        <label for="category">Opportunity Category</label>
-        <select id="category" disabled>
-          <option>Choose a category</option>
+      <div>
+        <label for="categoryFilter">Opportunity Category</label>
+        <select id="categoryFilter">
+          <option value="">All categories</option>
           <option>Jobs</option>
           <option>Scholarships</option>
-          <option>Grants and Funding</option>
-          <option>Skills Training</option>
+          <option>Grants</option>
           <option>Internships</option>
-          <option>Entrepreneurship Programs</option>
-          <option>Volunteer Opportunities</option>
-          <option>International Opportunities</option>
+          <option>Training</option>
+          <option>Volunteer</option>
+          <option>Fellowships</option>
+          <option>Other</option>
         </select>
-
-        <label for="location">Preferred Location</label>
-        <input
-          type="text"
-          id="location"
-          placeholder="Example: Nigeria, Africa or Remote"
-          disabled
-        >
-
-        <label for="details">Tell Us What You Need</label>
-        <textarea
-          id="details"
-          placeholder="Describe the opportunity you are looking for..."
-          disabled
-        ></textarea>
-
-        <button type="button" disabled>
-          Search Opportunities — Coming Soon
-        </button>
-
-      </form>
-
-      <div class="notice">
-        <strong>Opportunities Hub – Integration Pending</strong>
-        This page is currently an interface preview.
-        Live opportunity listings, search services and
-        verified application links will be added after
-        the required systems are connected.
       </div>
-    </section>
 
-    <section class="tips">
-      <h2>Stay Safe When Applying</h2>
-      <ul>
-        <li>Verify opportunities through official websites.</li>
-        <li>Check eligibility requirements and application deadlines.</li>
-        <li>Be careful with requests for money or sensitive information.</li>
-        <li>Never share passwords, OTPs or private account details.</li>
-        <li>Read application terms before submitting your details.</li>
-      </ul>
-    </section>
+      <div>
+        <label for="countryFilter">Country</label>
+        <input id="countryFilter" placeholder="Example: Nigeria">
+      </div>
 
-  </main>
+      <div>
+        <label for="regionFilter">Region</label>
+        <select id="regionFilter">
+          <option value="">All regions</option>
+          <option>Africa</option>
+          <option>Asia</option>
+          <option>Europe</option>
+          <option>North America</option>
+          <option>South America</option>
+          <option>Oceania</option>
+          <option>Middle East</option>
+          <option>Worldwide</option>
+        </select>
+      </div>
+    </div>
 
-  <footer>
-    <p><strong>HAUSA AI FOR AFRICA</strong></p>
-    <p>Empowering Africa Through AI</p>
-    <p>© 2026 Hausa AI for Africa. All rights reserved.</p>
-    <p><a href="index.html">Return to Homepage</a></p>
-  </footer>
+    <label class="remote-option">
+      <input type="checkbox" id="remoteFilter">
+      Show remote opportunities only
+    </label>
+
+    <div class="results-heading">
+      <h2>Available Opportunities</h2>
+      <span id="resultCount">Loading...</span>
+    </div>
+
+    <div id="results" class="results-grid">
+      <div class="loading">Loading published opportunities...</div>
+    </div>
+
+    <div id="statusMessage" aria-live="polite"></div>
+  </section>
+
+  <section class="tips">
+    <h2>Stay Safe When Applying</h2>
+    <ul>
+      <li>Verify opportunities through official websites.</li>
+      <li>Check eligibility requirements and deadlines.</li>
+      <li>Be careful with requests for money or sensitive information.</li>
+      <li>Never share passwords, OTPs or private account details.</li>
+      <li>Read application terms before submitting your details.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>HAUSA AI FOR AFRICA</strong></p>
+  <p>AI for Every Language, Everywhere.</p>
+  <p>© 2026 Hausa AI for Africa. All rights reserved.</p>
+  <p><a href="index.html">Return to Homepage</a></p>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://murdlrtmyzauzizzojra.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_RJrANrv_vcLuVcSzDEUr0g_CD3s_PFV";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const resultsElement = document.getElementById("results");
+const resultCount = document.getElementById("resultCount");
+const statusMessage = document.getElementById("statusMessage");
+
+let allOpportunities = [];
+
+function addText(parent, tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value || "";
+  if (className) element.className = className;
+  parent.appendChild(element);
+  return element;
+}
+
+function formatDate(dateValue) {
+  if (!dateValue) return "Not specified";
+
+  const parts = dateValue.split("-");
+  if (parts.length !== 3) return dateValue;
+
+  const date = new Date(
+    Number(parts[0]),
+    Number(parts[1]) - 1,
+    Number(parts[2])
+  );
+
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+}
+
+function createOpportunityCard(item) {
+  const card = document.createElement("article");
+  card.className = "opportunity-card";
+
+  addText(card, "h3", item.title);
+  addText(card, "p", item.organization, "organization");
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+
+  [item.category, item.country, item.region,
+   item.is_remote ? "Remote" : null,
+   item.application_type]
+    .filter(Boolean)
+    .forEach(value => addText(meta, "span", value, "pill"));
+
+  card.appendChild(meta);
+
+  if (item.description) {
+    addText(card, "p", item.description, "description");
+  }
+
+  if (item.eligibility) {
+    addText(card, "p", "Eligibility: " + item.eligibility, "eligibility");
+  }
+
+  addText(
+    card,
+    "p",
+    "Application deadline: " + formatDate(item.deadline),
+    "deadline"
+  );
+
+  if (item.application_url) {
+    try {
+      const url = new URL(item.application_url);
+
+      if (url.protocol === "https:" || url.protocol === "http:") {
+        const link = document.createElement("a");
+        link.className = "apply-link";
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View Official Opportunity / Apply";
+        card.appendChild(link);
+      }
+    } catch (error) {
+      // Do not display an invalid application URL.
+    }
+  }
+
+  return card;
+}
+
+function renderOpportunities(items) {
+  resultsElement.replaceChildren();
+
+  resultCount.textContent =
+    items.length + (items.length === 1 ? " opportunity" : " opportunities");
+
+  if (!items.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "No matching published opportunities found. Try changing your filters.";
+    resultsElement.appendChild(empty);
+    return;
+  }
+
+  items.forEach(item => {
+    resultsElement.appendChild(createOpportunityCard(item));
+  });
+}
+
+function applyFilters() {
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const category = document.getElementById("categoryFilter").value;
+  const country = document.getElementById("countryFilter")
+    .value.trim().toLowerCase();
+
+  const region = document.getElementById("regionFilter").value;
+  const remoteOnly = document.getElementById("remoteFilter").checked;
+
+  const filtered = allOpportunities.filter(item => {
+    const matchesSearch =
+      !search ||
+      (item.title || "").toLowerCase().includes(search) ||
+      (item.organization || "").toLowerCase().includes(search);
+
+    const matchesCategory =
+      !category || item.category === category;
+
+    const matchesCountry =
+      !country || (item.country || "").toLowerCase().includes(country);
+
+    const matchesRegion =
+      !region || item.region === region;
+
+    const matchesRemote =
+      !remoteOnly || item.is_remote === true;
+
+    return matchesSearch &&
+      matchesCategory &&
+      matchesCountry &&
+      matchesRegion &&
+      matchesRemote;
+  });
+
+  renderOpportunities(filtered);
+}
+
+async function loadOpportunities() {
+  resultsElement.innerHTML =
+    '<div class="loading">Loading published opportunities...</div>';
+
+  resultCount.textContent = "Loading...";
+  statusMessage.textContent = "";
+
+  const { data, error } = await supabaseClient
+    .from("opportunities")
+    .select(
+      "id,title,organization,category,description,eligibility,country,region,location,deadline,is_remote,application_type,application_url,status,created_at"
+    )
+    .eq("status", "published")
+    .order("created_at", { ascending: false })
+    .limit(500);
+
+  if (error) {
+    resultsElement.replaceChildren();
+
+    const errorBox = document.createElement("div");
+    errorBox.className = "error";
+    errorBox.textContent =
+      "Unable to load opportunities. Please check your connection or try again later.";
+
+    resultsElement.appendChild(errorBox);
+    resultCount.textContent = "Unavailable";
+    statusMessage.textContent = "Database error: " + error.message;
+    return;
+  }
+
+  allOpportunities = data || [];
+  applyFilters();
+
+  if (!allOpportunities.length) {
+    statusMessage.textContent =
+      "There are currently no published opportunities.";
+  } else {
+    statusMessage.textContent =
+      "Showing published opportunities from our database.";
+  }
+}
+
+[
+  "searchInput",
+  "categoryFilter",
+  "countryFilter",
+  "regionFilter",
+  "remoteFilter"
+].forEach(id => {
+  document.getElementById(id).addEventListener("input", applyFilters);
+  document.getElementById(id).addEventListener("change", applyFilters);
+});
+
+loadOpportunities();
+</script>
 
 </body>
-  </html>
+            </html>
+
           
