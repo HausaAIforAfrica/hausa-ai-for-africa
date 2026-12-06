@@ -2,426 +2,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#3B1B08">
-  <meta name="description" content="Discover jobs, scholarships, grants, training and opportunities worldwide.">
-  <title>Opportunities Hub | Hausa AI for Africa</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3B1B08">
+<meta name="description" content="Discover jobs, scholarships, grants, training and opportunities worldwide.">
+<title>Opportunities Hub | Hausa AI for Africa</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    :root {
-      --brown:#3B1B08;
-      --brown2:#5A2A0E;
-      --orange:#B5541C;
-      --gold:#F2B544;
-      --cream:#FFF8F0;
-      --white:#FFFFFF;
-      --text:#33251D;
-      --muted:#806F62;
-      --border:#EADBCB;
-      --green:#19713a;
-    }
-
-    * {margin:0;padding:0;box-sizing:border-box}
-
-    body {
-      font-family:Arial,sans-serif;
-      background:var(--cream);
-      color:var(--text);
-      line-height:1.6;
-    }
-
-    header {
-      background:var(--brown);
-      color:white;
-      padding:17px 6%;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-    }
-
-    .brand {color:var(--gold);font-size:18px;font-weight:bold}
-
-    .back {
-      color:white;
-      text-decoration:none;
-      border:1px solid rgba(255,255,255,.4);
-      padding:8px 13px;
-      border-radius:8px;
-      font-size:13px;
-    }
-
-    .hero {
-      text-align:center;
-      padding:48px 18px;
-      background:linear-gradient(135deg,#FFF8F0,#F8E5CE);
-    }
-
-    .tag {
-      display:inline-block;
-      background:#F2B54433;
-      color:var(--brown);
-      padding:6px 14px;
-      border-radius:30px;
-      font-size:12px;
-      font-weight:bold;
-      margin-bottom:14px;
-    }
-
-    h1 {
-      color:var(--brown);
-      font-size:clamp(27px,6vw,40px);
-      margin-bottom:12px;
-    }
-
-    .hero p {
-      max-width:680px;
-      margin:auto;
-      color:var(--muted);
-      font-size:15px;
-    }
-
-    main {max-width:1100px;margin:30px auto;padding:0 16px}
-
-    .intro,.request,.opportunity-card {
-      background:white;
-      border:1px solid var(--border);
-      border-radius:15px;
-      padding:22px;
-      box-shadow:0 6px 20px rgba(59,27,8,.04);
-    }
-
-    .intro {margin-bottom:30px}
-    .intro h2,.request h2 {color:var(--brown);margin-bottom:9px}
-    .intro p,.request>p {color:var(--muted);font-size:14px}
-
-    .section-title {
-      text-align:center;
-      color:var(--brown);
-      font-size:23px;
-      margin-bottom:18px;
-    }
-
-    .category-grid,.results-grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:15px;
-      margin-bottom:35px;
-    }
-
-    .category {
-      background:white;
-      border:1px solid var(--border);
-      border-radius:15px;
-      padding:20px;
-    }
-
-    .category .icon {font-size:29px;margin-bottom:9px}
-    .category h3 {color:var(--brown);font-size:16px;margin-bottom:6px}
-    .category p {color:var(--muted);font-size:14px}
-
-    .request {margin-bottom:25px}
-    .request>p {margin-bottom:18px}
-
-    label {
-      display:block;
-      color:var(--brown);
-      font-size:13px;
-      font-weight:bold;
-      margin-bottom:7px;
-    }
-
-    input,select {
-      width:100%;
-      padding:13px;
-      border:1px solid var(--border);
-      border-radius:9px;
-      font:inherit;
-      margin-bottom:15px;
-      background:white;
-      color:var(--text);
-    }
-
-    .filter-grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-      gap:10px;
-    }
-
-    .remote-option {
-      display:flex;
-      align-items:center;
-      gap:8px;
-      font-size:13px;
-      margin-bottom:15px;
-      color:var(--brown);
-    }
-
-    .remote-option input {width:auto;margin:0}
-
-    .results-heading {
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:10px;
-      margin:25px 0 15px;
-    }
-
-    .results-heading h2 {color:var(--brown);font-size:21px}
-
-    #resultCount {font-size:13px;color:var(--muted)}
-
-    .opportunity-card {
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-    }
-
-    .opportunity-card h3 {color:var(--brown);font-size:18px}
-    .organization {font-weight:bold;color:var(--orange);font-size:14px}
-    .description,.eligibility {font-size:14px;color:var(--muted);white-space:pre-line}
-
-    .meta {
-      display:flex;
-      flex-wrap:wrap;
-      gap:7px;
-    }
-
-    .pill {
-      background:#F5E6D7;
-      color:var(--brown);
-      border-radius:20px;
-      padding:5px 9px;
-      font-size:11px;
-      font-weight:bold;
-    }
-
-    .deadline {font-size:13px;color:var(--brown2)}
-    .apply-link {
-      display:inline-block;
-      background:var(--orange);
-      color:white;
-      text-decoration:none;
-      text-align:center;
-      padding:11px 15px;
-      border-radius:8px;
-      font-size:13px;
-      font-weight:bold;
-      margin-top:auto;
-    }
-
-    .apply-link:hover {background:var(--brown2)}
-
-    .empty,.loading,.error {
-      background:white;
-      border:1px solid var(--border);
-      padding:22px;
-      border-radius:12px;
-      text-align:center;
-      color:var(--muted);
-      margin-bottom:25px;
-    }
-
-    .error {color:#a12c18;background:#fff4f0}
-
-    .tips {
-      background:#F5E6D7;
-      padding:25px;
-      border-radius:15px;
-      margin-top:30px;
-    }
-
-    .tips h2 {color:var(--brown);margin-bottom:12px}
-    .tips ul {padding-left:20px;color:var(--muted);font-size:14px}
-    .tips li {margin-bottom:7px}
-
-    footer {
-      margin-top:45px;
-      background:var(--brown);
-      color:#F5E6D7;
-      text-align:center;
-      padding:24px 15px;
-      font-size:13px;
-    }
-
-    footer a {color:var(--gold);text-decoration:none}
-
-    @media(max-width:500px) {
-      header {padding:15px}
-      .brand {font-size:15px}
-      .intro,.request,.opportunity-card {padding:17px}
-    }
-  </style>
+<style>
+:root {
+  --brown:#3B1B08;
+  --brown2:#5A2A0E;
+  --orange:#B5541C;
+  --gold:#F2B544;
+  --cream:#FFF8F0;
+  --white:#FFFFFF;
+  --text:#33251D;
+  --muted:#806F62;
+  --border:#EADBCB;
+}
+* {margin:0;padding:0;box-sizing:border-box}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+}
+header {
+  background:var(--brown);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand {color:var(--gold);font-size:18px;font-weight:bold}
+.header-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back,.language-btn {
+  color:white;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.4);
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:13px;
+  background:transparent;
+  cursor:pointer;
+}
+.language-btn.active {
+  background:var(--gold);
+  color:var(--brown);
+  border-color:var(--gold);
+  font-weight:bold;
+}
+.hero {
+  text-align:center;
+  padding:48px 18px;
+  background:linear-gradient(135deg,#FFF8F0,#F8E5CE);
+}
+.tag {
+  display:inline-block;
+  background:#F2B54433;
+  color:var(--brown);
+  padding:6px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+h1 {
+  color:var(--brown);
+  font-size:clamp(27px,6vw,40px);
+  margin-bottom:12px;
+}
+.hero p {max-width:680px;margin:auto;color:var(--muted);font-size:15px}
+main {max-width:1100px;margin:30px auto;padding:0 16px}
+.intro,.request,.opportunity-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 6px 20px rgba(59,27,8,.04);
+}
+.intro {margin-bottom:30px}
+.intro h2,.request h2 {color:var(--brown);margin-bottom:9px}
+.intro p,.request>p {color:var(--muted);font-size:14px}
+.section-title {text-align:center;color:var(--brown);font-size:23px;margin-bottom:18px}
+.category-grid,.results-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin-bottom:35px;
+}
+.category {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+}
+.category .icon {font-size:29px;margin-bottom:9px}
+.category h3 {color:var(--brown);font-size:16px;margin-bottom:6px}
+.category p {color:var(--muted);font-size:14px}
+.request {margin-bottom:25px}
+.request>p {margin-bottom:18px}
+label {display:block;color:var(--brown);font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  font:inherit;
+  margin-bottom:15px;
+  background:white;
+  color:var(--text);
+}
+.filter-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;
+}
+.remote-option {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  margin-bottom:15px;
+  color:var(--brown);
+}
+.remote-option input {width:auto;margin:0}
+.results-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:25px 0 15px;
+}
+.results-heading h2 {color:var(--brown);font-size:21px}
+#resultCount {font-size:13px;color:var(--muted)}
+.opportunity-card {display:flex;flex-direction:column;gap:10px}
+.opportunity-card h3 {color:var(--brown);font-size:18px}
+.organization {font-weight:bold;color:var(--orange);font-size:14px}
+.description,.eligibility {font-size:14px;color:var(--muted);white-space:pre-line}
+.meta {display:flex;flex-wrap:wrap;gap:7px}
+.pill {
+  background:#F5E6D7;
+  color:var(--brown);
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:bold;
+}
+.deadline {font-size:13px;color:var(--brown2)}
+.apply-link {
+  display:inline-block;
+  background:var(--orange);
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  padding:11px 15px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:bold;
+  margin-top:auto;
+}
+.apply-link:hover {background:var(--brown2)}
+.empty,.loading,.error {
+  background:white;
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:12px;
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:25px;
+}
+.error {color:#a12c18;background:#fff4f0}
+.tips {background:#F5E6D7;padding:25px;border-radius:15px;margin-top:30px}
+.tips h2 {color:var(--brown);margin-bottom:12px}
+.tips ul {padding-left:20px;color:var(--muted);font-size:14px}
+.tips li {margin-bottom:7px}
+footer {
+  margin-top:45px;
+  background:var(--brown);
+  color:#F5E6D7;
+  text-align:center;
+  padding:24px 15px;
+  font-size:13px;
+}
+footer a {color:var(--gold);text-decoration:none}
+@media(max-width:500px) {
+  header {padding:15px}
+  .brand {font-size:15px}
+  .intro,.request,.opportunity-card {padding:17px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <div class="brand">HAUSA AI FOR AFRICA</div>
-  <a class="back" href="index.html">← Back to Home</a>
+  <div class="header-actions">
+    <button class="language-btn" id="hausaBtn" type="button">🇳🇬 Hausa</button>
+    <button class="language-btn" id="englishBtn" type="button">🇬🇧 English</button>
+    <a class="back" href="index.html" id="backLink">← Back to Home</a>
+  </div>
 </header>
 
 <section class="hero">
-  <span class="tag">YOUR FUTURE STARTS HERE</span>
-  <h1>Opportunities Hub</h1>
-  <p>
-    Discover jobs, scholarships, grants, skills training
-    and opportunities to learn, grow and succeed worldwide.
-  </p>
+  <span class="tag" id="heroTag">YOUR FUTURE STARTS HERE</span>
+  <h1 id="heroTitle">Opportunities Hub</h1>
+  <p id="heroDescription">Discover jobs, scholarships, grants, skills training and opportunities to learn, grow and succeed worldwide.</p>
 </section>
 
 <main>
-
   <section class="intro">
-    <h2>Welcome to Opportunities Hub</h2>
-    <p>
-      Discover useful opportunities for students, graduates,
-      professionals and entrepreneurs. Our goal is to make
-      opportunity information easier to understand and access
-      in Hausa and English.
-    </p>
+    <h2 id="welcomeTitle">Welcome to Opportunities Hub</h2>
+    <p id="welcomeDescription">Discover useful opportunities for students, graduates, professionals and entrepreneurs. Our goal is to make opportunity information easier to understand and access in Hausa and English.</p>
   </section>
 
-  <h2 class="section-title">Explore Opportunities</h2>
+  <h2 class="section-title" id="exploreTitle">Explore Opportunities</h2>
 
   <section class="category-grid">
     <article class="category">
       <div class="icon">💼</div>
-      <h3>Job Opportunities</h3>
-      <p>Employment, remote work and professional opportunities.</p>
+      <h3 data-en="Job Opportunities" data-ha="Damar Ayyukan Yi">Job Opportunities</h3>
+      <p data-en="Employment, remote work and professional opportunities." data-ha="Ayyukan yi, aikin nesa da damar ci gaban sana'a.">Employment, remote work and professional opportunities.</p>
     </article>
-
     <article class="category">
       <div class="icon">🎓</div>
-      <h3>Scholarships</h3>
-      <p>Academic funding and educational opportunities.</p>
+      <h3 data-en="Scholarships" data-ha="Guraben Karatu">Scholarships</h3>
+      <p data-en="Academic funding and educational opportunities." data-ha="Tallafin karatu da damar samun ilimi.">Academic funding and educational opportunities.</p>
     </article>
-
     <article class="category">
       <div class="icon">💰</div>
-      <h3>Grants and Funding</h3>
-      <p>Business funding and development support.</p>
+      <h3 data-en="Grants and Funding" data-ha="Tallafi da Kudade">Grants and Funding</h3>
+      <p data-en="Business funding and development support." data-ha="Tallafin kasuwanci da shirye-shiryen ci gaba.">Business funding and development support.</p>
     </article>
-
     <article class="category">
       <div class="icon">📚</div>
-      <h3>Skills Training</h3>
-      <p>Digital skills and professional training.</p>
+      <h3 data-en="Skills Training" data-ha="Koyon Sana'o'i">Skills Training</h3>
+      <p data-en="Digital skills and professional training." data-ha="Koyon fasahar zamani da horon sana'o'i.">Digital skills and professional training.</p>
     </article>
-
     <article class="category">
       <div class="icon">🏢</div>
-      <h3>Internships</h3>
-      <p>Practical work experience and internship programs.</p>
+      <h3 data-en="Internships" data-ha="Horon Aiki">Internships</h3>
+      <p data-en="Practical work experience and internship programs." data-ha="Shirye-shiryen samun kwarewa ta hanyar aiki.">Practical work experience and internship programs.</p>
     </article>
-
     <article class="category">
       <div class="icon">🚀</div>
-      <h3>Fellowships</h3>
-      <p>Research, leadership and development programs.</p>
+      <h3 data-en="Fellowships" data-ha="Shirye-shiryen Musamman">Fellowships</h3>
+      <p data-en="Research, leadership and development programs." data-ha="Shirye-shiryen bincike, jagoranci da ci gaba.">Research, leadership and development programs.</p>
     </article>
-
     <article class="category">
       <div class="icon">🤝</div>
-      <h3>Volunteer Opportunities</h3>
-      <p>Volunteering and social impact opportunities.</p>
+      <h3 data-en="Volunteer Opportunities" data-ha="Damar Sa Kai">Volunteer Opportunities</h3>
+      <p data-en="Volunteering and social impact opportunities." data-ha="Damar aikin sa kai da taimakon al'umma.">Volunteering and social impact opportunities.</p>
     </article>
-
     <article class="category">
       <div class="icon">🌍</div>
-      <h3>International Opportunities</h3>
-      <p>Global learning and development opportunities.</p>
+      <h3 data-en="International Opportunities" data-ha="Damar Duniya">International Opportunities</h3>
+      <p data-en="Global learning and development opportunities." data-ha="Damar karatu da ci gaba a sassan duniya.">Global learning and development opportunities.</p>
     </article>
   </section>
 
-  <h2 class="section-title">Find an Opportunity</h2>
+  <h2 class="section-title" id="findTitle">Find an Opportunity</h2>
 
   <section class="request">
-    <h2>Search Opportunities</h2>
-    <p>Use the filters below to find opportunities that match your interests.</p>
+    <h2 id="searchTitle">Search Opportunities</h2>
+    <p id="searchDescription">Use the filters below to find opportunities that match your interests.</p>
 
     <div class="filter-grid">
       <div>
-        <label for="searchInput">Search title or organization</label>
+        <label for="searchInput" id="searchLabel">Search title or organization</label>
         <input id="searchInput" type="search" placeholder="Enter keywords">
       </div>
-
       <div>
-        <label for="categoryFilter">Opportunity Category</label>
+        <label for="categoryFilter" id="categoryLabel">Opportunity Category</label>
         <select id="categoryFilter">
-          <option value="">All categories</option>
-          <option>Jobs</option>
-          <option>Scholarships</option>
-          <option>Grants</option>
-          <option>Internships</option>
-          <option>Training</option>
-          <option>Volunteer</option>
-          <option>Fellowships</option>
-          <option>Other</option>
+          <option value="" data-en="All categories" data-ha="Dukkan rukuni">All categories</option>
+          <option value="Jobs" data-en="Jobs" data-ha="Ayyukan yi">Jobs</option>
+          <option value="Scholarships" data-en="Scholarships" data-ha="Guraben karatu">Scholarships</option>
+          <option value="Grants" data-en="Grants" data-ha="Tallafi">Grants</option>
+          <option value="Internships" data-en="Internships" data-ha="Horon aiki">Internships</option>
+          <option value="Training" data-en="Training" data-ha="Horo">Training</option>
+          <option value="Volunteer" data-en="Volunteer" data-ha="Sa kai">Volunteer</option>
+          <option value="Fellowships" data-en="Fellowships" data-ha="Shirye-shiryen musamman">Fellowships</option>
+          <option value="Other" data-en="Other" data-ha="Sauran damammaki">Other</option>
         </select>
       </div>
-
       <div>
-        <label for="countryFilter">Country</label>
+        <label for="countryFilter" id="countryLabel">Country</label>
         <input id="countryFilter" placeholder="Example: Nigeria">
       </div>
-
       <div>
-        <label for="regionFilter">Region</label>
+        <label for="regionFilter" id="regionLabel">Region</label>
         <select id="regionFilter">
-          <option value="">All regions</option>
-          <option>Africa</option>
-          <option>Asia</option>
-          <option>Europe</option>
-          <option>North America</option>
-          <option>South America</option>
-          <option>Oceania</option>
-          <option>Middle East</option>
-          <option>Worldwide</option>
+          <option value="" data-en="All regions" data-ha="Dukkan yankuna">All regions</option>
+          <option value="Africa">Africa</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="North America">North America</option>
+          <option value="South America">South America</option>
+          <option value="Oceania">Oceania</option>
+          <option value="Middle East">Middle East</option>
+          <option value="Worldwide" data-en="Worldwide" data-ha="Duniya baki daya">Worldwide</option>
         </select>
       </div>
     </div>
 
     <label class="remote-option">
       <input type="checkbox" id="remoteFilter">
-      Show remote opportunities only
+      <span id="remoteLabel">Show remote opportunities only</span>
     </label>
 
     <div class="results-heading">
-      <h2>Available Opportunities</h2>
+      <h2 id="availableTitle">Available Opportunities</h2>
       <span id="resultCount">Loading...</span>
     </div>
 
     <div id="results" class="results-grid">
-      <div class="loading">Loading published opportunities...</div>
+      <div class="loading" id="loadingText">Loading published opportunities...</div>
     </div>
-
     <div id="statusMessage" aria-live="polite"></div>
   </section>
 
   <section class="tips">
-    <h2>Stay Safe When Applying</h2>
+    <h2 id="safetyTitle">Stay Safe When Applying</h2>
     <ul>
-      <li>Verify opportunities through official websites.</li>
-      <li>Check eligibility requirements and deadlines.</li>
-      <li>Be careful with requests for money or sensitive information.</li>
-      <li>Never share passwords, OTPs or private account details.</li>
-      <li>Read application terms before submitting your details.</li>
+      <li data-en="Verify opportunities through official websites." data-ha="Tabbatar da sahihancin dama ta shafukan hukumomin da suka bayar da ita.">Verify opportunities through official websites.</li>
+      <li data-en="Check eligibility requirements and deadlines." data-ha="Duba sharuddan cancanta da ranar rufe neman damar.">Check eligibility requirements and deadlines.</li>
+      <li data-en="Be careful with requests for money or sensitive information." data-ha="Yi hattara da masu neman kudi ko bayanan sirri.">Be careful with requests for money or sensitive information.</li>
+      <li data-en="Never share passwords, OTPs or private account details." data-ha="Kada ka taba bayar da kalmar sirri, OTP ko bayanan asusunka.">Never share passwords, OTPs or private account details.</li>
+      <li data-en="Read application terms before submitting your details." data-ha="Karanta sharuddan neman damar kafin aika bayananka.">Read application terms before submitting your details.</li>
     </ul>
   </section>
-
 </main>
 
 <footer>
   <p><strong>HAUSA AI FOR AFRICA</strong></p>
-  <p>AI for Every Language, Everywhere.</p>
+  <p id="footerTagline">AI for Every Language, Everywhere.</p>
   <p>© 2026 Hausa AI for Africa. All rights reserved.</p>
-  <p><a href="index.html">Return to Homepage</a></p>
+  <p><a href="index.html" id="footerLink">Return to Homepage</a></p>
 </footer>
 
 <script>
@@ -433,22 +356,144 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-const resultsElement = document.getElementById("results");
-const resultCount = document.getElementById("resultCount");
-const statusMessage = document.getElementById("statusMessage");
+const $ = id => document.getElementById(id);
 
+let currentLanguage = "en";
 let allOpportunities = [];
 
-function addText(parent, tag, value, className) {
-  const element = document.createElement(tag);
-  element.textContent = value || "";
-  if (className) element.className = className;
-  parent.appendChild(element);
-  return element;
+const translations = {
+  en: {
+    back:"← Back to Home",
+    tag:"YOUR FUTURE STARTS HERE",
+    heroTitle:"Opportunities Hub",
+    heroDescription:"Discover jobs, scholarships, grants, skills training and opportunities to learn, grow and succeed worldwide.",
+    welcomeTitle:"Welcome to Opportunities Hub",
+    welcomeDescription:"Discover useful opportunities for students, graduates, professionals and entrepreneurs. Our goal is to make opportunity information easier to understand and access in Hausa and English.",
+    explore:"Explore Opportunities",
+    find:"Find an Opportunity",
+    searchTitle:"Search Opportunities",
+    searchDescription:"Use the filters below to find opportunities that match your interests.",
+    searchLabel:"Search title or organization",
+    searchPlaceholder:"Enter keywords",
+    category:"Opportunity Category",
+    country:"Country",
+    countryPlaceholder:"Example: Nigeria",
+    region:"Region",
+    remote:"Show remote opportunities only",
+    available:"Available Opportunities",
+    loading:"Loading published opportunities...",
+    noResults:"No matching published opportunities found. Try changing your filters.",
+    noPublished:"There are currently no published opportunities.",
+    loadError:"Unable to load opportunities. Please check your connection or try again later.",
+    databaseError:"Database error: ",
+    showing:"Showing published opportunities from our database.",
+    one:" opportunity",
+    many:" opportunities",
+    deadline:"Application deadline: ",
+    notSpecified:"Not specified",
+    eligibility:"Eligibility: ",
+    apply:"View Official Opportunity / Apply",
+    safety:"Stay Safe When Applying",
+    footerLink:"Return to Homepage",
+    tagline:"AI for Every Language, Everywhere."
+  },
+  ha: {
+    back:"← Komawa Gida",
+    tag:"MAKOMARKA NA NAN GABA",
+    heroTitle:"Cibiyar Damammaki",
+    heroDescription:"Nemo ayyukan yi, guraben karatu, tallafi, horon sana'o'i da sauran damammaki a sassan duniya.",
+    welcomeTitle:"Barka da zuwa Cibiyar Damammaki",
+    welcomeDescription:"Nemo damammaki masu amfani ga dalibai, wadanda suka kammala karatu, kwararru da 'yan kasuwa. Manufarmu ita ce saukaka samun bayanan damammaki cikin Hausa da Turanci.",
+    explore:"Duba Damammaki",
+    find:"Nemo Dama",
+    searchTitle:"Bincika Damammaki",
+    searchDescription:"Yi amfani da zabukan da ke kasa domin nemo damar da ta dace da bukatunka.",
+    searchLabel:"Nemo suna ko kungiyar da ta bayar",
+    searchPlaceholder:"Rubuta kalmomin bincike",
+    category:"Rukuni na Dama",
+    country:"Kasa",
+    countryPlaceholder:"Misali: Najeriya",
+    region:"Yanki",
+    remote:"Nuna damammakin aikin nesa kawai",
+    available:"Damammakin da ake da su",
+    loading:"Ana loda damammakin da aka wallafa...",
+    noResults:"Ba a samu damar da ta dace da bincikenka ba. Gwada sauya zabukan bincike.",
+    noPublished:"Babu damammakin da aka wallafa a yanzu.",
+    loadError:"An kasa loda damammaki. Duba intanet sannan ka sake gwadawa.",
+    databaseError:"Kuskuren database: ",
+    showing:"Ana nuna damammakin da aka wallafa daga database dinmu.",
+    one:" dama",
+    many:" damammaki",
+    deadline:"Ranar rufe nema: ",
+    notSpecified:"Ba a bayyana ba",
+    eligibility:"Sharuddan cancanta: ",
+    apply:"Duba Dama / Nema",
+    safety:"Ka Yi Hattara Lokacin Neman Dama",
+    footerLink:"Komawa Shafin Farko",
+    tagline:"AI ga Kowane Harshe, a Ko'ina."
+  }
+};
+
+function translateStaticContent() {
+  const t = translations[currentLanguage];
+
+  document.documentElement.lang = currentLanguage === "ha" ? "ha" : "en";
+
+  $("backLink").textContent = t.back;
+  $("heroTag").textContent = t.tag;
+  $("heroTitle").textContent = t.heroTitle;
+  $("heroDescription").textContent = t.heroDescription;
+  $("welcomeTitle").textContent = t.welcomeTitle;
+  $("welcomeDescription").textContent = t.welcomeDescription;
+  $("exploreTitle").textContent = t.explore;
+  $("findTitle").textContent = t.find;
+  $("searchTitle").textContent = t.searchTitle;
+  $("searchDescription").textContent = t.searchDescription;
+  $("searchLabel").textContent = t.searchLabel;
+  $("searchInput").placeholder = t.searchPlaceholder;
+  $("categoryLabel").textContent = t.category;
+  $("countryLabel").textContent = t.country;
+  $("countryFilter").placeholder = t.countryPlaceholder;
+  $("regionLabel").textContent = t.region;
+  $("remoteLabel").textContent = t.remote;
+  $("availableTitle").textContent = t.available;
+  $("safetyTitle").textContent = t.safety;
+  $("footerLink").textContent = t.footerLink;
+  $("footerTagline").textContent = t.tagline;
+
+  document.querySelectorAll("[data-en][data-ha]").forEach(element => {
+    element.textContent = currentLanguage === "ha"
+      ? element.dataset.ha
+      : element.dataset.en;
+  });
+
+  $("hausaBtn").classList.toggle("active", currentLanguage === "ha");
+  $("englishBtn").classList.toggle("active", currentLanguage === "en");
+
+  applyFilters();
 }
 
+function setLanguage(language) {
+  if (language !== "ha" && language !== "en") return;
+
+  currentLanguage = language;
+
+  try {
+    localStorage.setItem("hausaAI_language", language);
+  } catch (error) {
+    // The language selection still works for this visit.
+  }
+
+  translateStaticContent();
+}
+
+$("hausaBtn").addEventListener("click", () => setLanguage("ha"));
+$("englishBtn").addEventListener("click", () => setLanguage("en"));
+
 function formatDate(dateValue) {
-  if (!dateValue) return "Not specified";
+  const t = translations[currentLanguage];
+
+  if (!dateValue) return t.notSpecified;
 
   const parts = dateValue.split("-");
   if (parts.length !== 3) return dateValue;
@@ -459,14 +504,22 @@ function formatDate(dateValue) {
     Number(parts[2])
   );
 
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  });
+  return date.toLocaleDateString(
+    currentLanguage === "ha" ? "ha" : "en-US",
+    {year:"numeric",month:"long",day:"numeric"}
+  );
+}
+
+function addText(parent, tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value || "";
+  if (className) element.className = className;
+  parent.appendChild(element);
+  return element;
 }
 
 function createOpportunityCard(item) {
+  const t = translations[currentLanguage];
   const card = document.createElement("article");
   card.className = "opportunity-card";
 
@@ -476,11 +529,15 @@ function createOpportunityCard(item) {
   const meta = document.createElement("div");
   meta.className = "meta";
 
-  [item.category, item.country, item.region,
-   item.is_remote ? "Remote" : null,
-   item.application_type]
-    .filter(Boolean)
-    .forEach(value => addText(meta, "span", value, "pill"));
+  [
+    item.category,
+    item.country,
+    item.region,
+    item.is_remote ? (currentLanguage === "ha" ? "Aikin nesa" : "Remote") : null,
+    item.application_type
+  ].filter(Boolean).forEach(value => {
+    addText(meta, "span", value, "pill");
+  });
 
   card.appendChild(meta);
 
@@ -489,15 +546,10 @@ function createOpportunityCard(item) {
   }
 
   if (item.eligibility) {
-    addText(card, "p", "Eligibility: " + item.eligibility, "eligibility");
+    addText(card, "p", t.eligibility + item.eligibility, "eligibility");
   }
 
-  addText(
-    card,
-    "p",
-    "Application deadline: " + formatDate(item.deadline),
-    "deadline"
-  );
+  addText(card, "p", t.deadline + formatDate(item.deadline), "deadline");
 
   if (item.application_url) {
     try {
@@ -509,11 +561,11 @@ function createOpportunityCard(item) {
         link.href = url.href;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "View Official Opportunity / Apply";
+        link.textContent = t.apply;
         card.appendChild(link);
       }
     } catch (error) {
-      // Do not display an invalid application URL.
+      // Invalid application links are not displayed.
     }
   }
 
@@ -521,35 +573,30 @@ function createOpportunityCard(item) {
 }
 
 function renderOpportunities(items) {
-  resultsElement.replaceChildren();
+  const t = translations[currentLanguage];
+  const results = $("results");
 
-  resultCount.textContent =
-    items.length + (items.length === 1 ? " opportunity" : " opportunities");
+  results.replaceChildren();
+
+  $("resultCount").textContent =
+    items.length + (items.length === 1 ? t.one : t.many);
 
   if (!items.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent =
-      "No matching published opportunities found. Try changing your filters.";
-    resultsElement.appendChild(empty);
+    addText(results, "div", t.noResults, "empty");
     return;
   }
 
   items.forEach(item => {
-    resultsElement.appendChild(createOpportunityCard(item));
+    results.appendChild(createOpportunityCard(item));
   });
 }
 
 function applyFilters() {
-  const search = document.getElementById("searchInput")
-    .value.trim().toLowerCase();
-
-  const category = document.getElementById("categoryFilter").value;
-  const country = document.getElementById("countryFilter")
-    .value.trim().toLowerCase();
-
-  const region = document.getElementById("regionFilter").value;
-  const remoteOnly = document.getElementById("remoteFilter").checked;
+  const search = $("searchInput").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+  const country = $("countryFilter").value.trim().toLowerCase();
+  const region = $("regionFilter").value;
+  const remoteOnly = $("remoteFilter").checked;
 
   const filtered = allOpportunities.filter(item => {
     const matchesSearch =
@@ -557,68 +604,48 @@ function applyFilters() {
       (item.title || "").toLowerCase().includes(search) ||
       (item.organization || "").toLowerCase().includes(search);
 
-    const matchesCategory =
-      !category || item.category === category;
+    const matchesCategory = !category || item.category === category;
+    const matchesCountry = !country || (item.country || "").toLowerCase().includes(country);
+    const matchesRegion = !region || item.region === region;
+    const matchesRemote = !remoteOnly || item.is_remote === true;
 
-    const matchesCountry =
-      !country || (item.country || "").toLowerCase().includes(country);
-
-    const matchesRegion =
-      !region || item.region === region;
-
-    const matchesRemote =
-      !remoteOnly || item.is_remote === true;
-
-    return matchesSearch &&
-      matchesCategory &&
-      matchesCountry &&
-      matchesRegion &&
-      matchesRemote;
+    return matchesSearch && matchesCategory &&
+      matchesCountry && matchesRegion && matchesRemote;
   });
 
   renderOpportunities(filtered);
 }
 
 async function loadOpportunities() {
-  resultsElement.innerHTML =
-    '<div class="loading">Loading published opportunities...</div>';
+  const t = translations[currentLanguage];
 
-  resultCount.textContent = "Loading...";
-  statusMessage.textContent = "";
+  $("results").replaceChildren();
+  addText($("results"), "div", t.loading, "loading");
+  $("resultCount").textContent = t.loading;
+  $("statusMessage").textContent = "";
 
-  const { data, error } = await supabaseClient
+  const {data,error} = await supabaseClient
     .from("opportunities")
-    .select(
-      "id,title,organization,category,description,eligibility,country,region,location,deadline,is_remote,application_type,application_url,status,created_at"
-    )
+    .select("id,title,organization,category,description,eligibility,country,region,location,deadline,is_remote,application_type,application_url,status,created_at")
     .eq("status", "published")
-    .order("created_at", { ascending: false })
+    .order("created_at", {ascending:false})
     .limit(500);
 
   if (error) {
-    resultsElement.replaceChildren();
-
-    const errorBox = document.createElement("div");
-    errorBox.className = "error";
-    errorBox.textContent =
-      "Unable to load opportunities. Please check your connection or try again later.";
-
-    resultsElement.appendChild(errorBox);
-    resultCount.textContent = "Unavailable";
-    statusMessage.textContent = "Database error: " + error.message;
+    $("results").replaceChildren();
+    addText($("results"), "div", t.loadError, "error");
+    $("resultCount").textContent = currentLanguage === "ha" ? "Babu bayanai" : "Unavailable";
+    $("statusMessage").textContent = t.databaseError + error.message;
     return;
   }
 
   allOpportunities = data || [];
-  applyFilters();
 
-  if (!allOpportunities.length) {
-    statusMessage.textContent =
-      "There are currently no published opportunities.";
-  } else {
-    statusMessage.textContent =
-      "Showing published opportunities from our database.";
-  }
+  $("statusMessage").textContent = allOpportunities.length
+    ? t.showing
+    : t.noPublished;
+
+  applyFilters();
 }
 
 [
@@ -628,14 +655,25 @@ async function loadOpportunities() {
   "regionFilter",
   "remoteFilter"
 ].forEach(id => {
-  document.getElementById(id).addEventListener("input", applyFilters);
-  document.getElementById(id).addEventListener("change", applyFilters);
+  $(id).addEventListener("input", applyFilters);
+  $(id).addEventListener("change", applyFilters);
 });
 
+try {
+  const savedLanguage = localStorage.getItem("hausaAI_language");
+  if (savedLanguage === "ha" || savedLanguage === "en") {
+    currentLanguage = savedLanguage;
+  }
+} catch (error) {
+  currentLanguage = "en";
+}
+
+translateStaticContent();
 loadOpportunities();
 </script>
 
 </body>
-            </html>
+</html>
+
 
           
