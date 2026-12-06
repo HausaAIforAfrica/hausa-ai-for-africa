@@ -55,7 +55,7 @@ input,select,textarea {
   background:white;
   color:var(--brown);
 }
-textarea {min-height:100px;resize:vertical}
+textarea {min-height:110px;resize:vertical}
 label {font-weight:bold;font-size:14px}
 button {
   background:var(--orange);
@@ -134,6 +134,13 @@ td button {font-size:12px;padding:8px}
 .full {grid-column:1/-1}
 .actions {display:flex;flex-wrap:wrap;gap:5px}
 .small {font-size:13px;color:#765b49}
+.language-heading {
+  background:#fff3e5;
+  border-left:4px solid var(--gold);
+  padding:12px;
+  border-radius:7px;
+  margin:15px 0 8px;
+}
 footer {
   text-align:center;
   padding:25px;
@@ -250,16 +257,40 @@ footer {
             </select>
           </div>
 
-          <div class="full">
-            <label for="opDescription">Description *</label>
-            <textarea id="opDescription" required
-              placeholder="Describe this opportunity"></textarea>
+          <div class="full language-heading">
+            <strong>🇬🇧 ENGLISH CONTENT</strong>
           </div>
 
           <div class="full">
-            <label for="opEligibility">Eligibility</label>
+            <label for="opDescription">Description (English) *</label>
+            <textarea id="opDescription" required
+              placeholder="Describe this opportunity in English"></textarea>
+          </div>
+
+          <div class="full">
+            <label for="opEligibility">Eligibility (English)</label>
             <textarea id="opEligibility"
               placeholder="Who can apply?"></textarea>
+          </div>
+
+          <div class="full language-heading">
+            <strong>🇳🇬 BAYANAI A HAUSA</strong>
+          </div>
+
+          <div class="full">
+            <label for="opDescriptionHa">Bayani (Hausa)</label>
+            <textarea id="opDescriptionHa"
+              placeholder="Rubuta cikakken bayanin wannan dama a Hausa"></textarea>
+          </div>
+
+          <div class="full">
+            <label for="opEligibilityHa">Sharuddan Cancanta (Hausa)</label>
+            <textarea id="opEligibilityHa"
+              placeholder="Wa zai iya nema? Rubuta sharuddan cancanta a Hausa"></textarea>
+          </div>
+
+          <div class="full language-heading">
+            <strong>🌍 OPPORTUNITY DETAILS</strong>
           </div>
 
           <div>
@@ -498,7 +529,7 @@ async function checkAdmin(session) {
   await loadOpportunities();
 }
 
-client.auth.onAuthStateChange((event, session) => {
+client.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
     showNewPassword();
   }
@@ -668,269 +699,7 @@ function formData() {
 
   return {
     title: $("opTitle").value.trim(),
-    organization: $("opOrganization").value.trim(),
-    category: $("opCategory").value,
-    description: $("opDescription").value.trim(),
-    eligibility: $("opEligibility").value.trim() || null,
-    country: $("opCountry").value.trim() || null,
-    region: $("opRegion").value || null,
-    location: $("opLocation").value.trim() || null,
-    deadline: $("opDeadline").value || null,
-    is_remote: $("opRemote").value === "true",
-    application_type: $("opApplicationType").value || null,
-    application_url: url || null,
-    status: $("opStatus").value,
-    updated_at: new Date().toISOString()
-  };
-}
-
-$("opportunityForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  const button = $("saveOpportunityBtn");
-  button.disabled = true;
-  button.textContent = "Saving...";
-
-  try {
-    const record = formData();
-    let result;
-
-    if (editingId) {
-      result = await client.from("opportunities")
-        .update(record)
-        .eq("id", editingId);
-    } else {
-      result = await client.from("opportunities")
-        .insert(record);
-    }
-
-    if (result.error) throw result.error;
-
-    showMessage(
-      editingId ? "Opportunity updated successfully." : "Opportunity added successfully.",
-      true
-    );
-
-    resetOpportunityForm();
-    await loadOpportunities();
-  } catch (error) {
-    showMessage("Save error: " + error.message);
-  }
-
-  button.disabled = false;
-  button.textContent = editingId ? "Update Opportunity" : "Save Opportunity";
-});
-
-// LOAD OPPORTUNITIES
-async function loadOpportunities() {
-  $("listMessage").textContent = "Loading opportunities...";
-  $("opportunitiesBody").innerHTML =
-    '<tr><td colspan="6">Loading...</td></tr>';
-
-  const { data, error } = await client
-    .from("opportunities")
-    .select("*")
-    .order("created_at", {ascending:false});
-
-  if (error) {
-    $("listMessage").textContent = "Could not load opportunities: " + error.message;
-    $("opportunitiesBody").innerHTML =
-      '<tr><td colspan="6">Unable to load records.</td></tr>';
-    return;
-  }
-
-  opportunities = data || [];
-  updateStats();
-  renderOpportunities();
-}
-
-function updateStats() {
-  $("statOpportunities").textContent = opportunities.length;
-  $("statPublished").textContent =
-    opportunities.filter(x => x.status === "published").length;
-  $("statPending").textContent =
-    opportunities.filter(x => x.status === "pending").length;
-  $("statClosed").textContent =
-    opportunities.filter(x => x.status === "closed").length;
-}
-
-function addCell(row, text) {
-  const cell = document.createElement("td");
-  cell.textContent = text || "—";
-  row.appendChild(cell);
-  return cell;
-}
-
-function renderOpportunities() {
-  const search = $("searchOpportunity").value.toLowerCase().trim();
-  const category = $("filterCategory").value;
-  const region = $("filterRegion").value;
-  const country = $("filterCountry").value.toLowerCase().trim();
-  const status = $("filterStatus").value;
-  const remote = $("filterRemote").value;
-
-  const filtered = opportunities.filter(item => {
-    const searchMatch = !search ||
-      (item.title || "").toLowerCase().includes(search) ||
-      (item.organization || "").toLowerCase().includes(search);
-
-    return searchMatch &&
-      (!category || item.category === category) &&
-      (!region || item.region === region) &&
-      (!country || (item.country || "").toLowerCase().includes(country)) &&
-      (!status || item.status === status) &&
-      (remote === "" || String(item.is_remote) === remote);
-  });
-
-  const body = $("opportunitiesBody");
-  body.replaceChildren();
-
-  $("listMessage").textContent =
-    filtered.length + " opportunity record(s) shown.";
-
-  if (!filtered.length) {
-    const row = document.createElement("tr");
-    const cell = addCell(row, "No opportunities found.");
-    cell.colSpan = 6;
-    body.appendChild(row);
-    return;
-  }
-
-  filtered.forEach(item => {
-    const row = document.createElement("tr");
-
-    const titleCell = addCell(row, item.title);
-    const org = document.createElement("div");
-    org.className = "small";
-    org.textContent = item.organization || "";
-    titleCell.appendChild(org);
-
-    addCell(row, item.category);
-    addCell(row, [item.country, item.region].filter(Boolean).join(" / "));
-    addCell(row, item.deadline || "No deadline");
-
-    const statusCell = document.createElement("td");
-    const badge = document.createElement("span");
-    badge.className = "status " + (item.status || "pending");
-    badge.textContent = item.status || "pending";
-    statusCell.appendChild(badge);
-    row.appendChild(statusCell);
-
-    const actions = document.createElement("td");
-    const editBtn = document.createElement("button");
-    editBtn.textContent = "Edit";
-    editBtn.addEventListener("click", () => editOpportunity(item.id));
-    actions.appendChild(editBtn);
-
-    const publishBtn = document.createElement("button");
-    publishBtn.className = "green";
-    publishBtn.textContent =
-      item.status === "published" ? "Set Pending" : "Publish";
-    publishBtn.addEventListener("click", () =>
-      changeStatus(item.id, item.status === "published" ? "pending" : "published")
-    );
-    actions.appendChild(publishBtn);
-
-    const closeBtn = document.createElement("button");
-    closeBtn.className = "secondary";
-    closeBtn.textContent = "Close";
-    closeBtn.addEventListener("click", () => changeStatus(item.id, "closed"));
-    actions.appendChild(closeBtn);
-
-    const deleteBtn = document.createElement("button");
-    deleteBtn.className = "red";
-    deleteBtn.textContent = "Delete";
-    deleteBtn.addEventListener("click", () => deleteOpportunity(item.id));
-    actions.appendChild(deleteBtn);
-
-    row.appendChild(actions);
-    body.appendChild(row);
-  });
-}
-
-function editOpportunity(id) {
-  const item = opportunities.find(x => x.id === id);
-  if (!item) return;
-
-  editingId = id;
-  $("formHeading").textContent = "Edit Opportunity";
-  $("saveOpportunityBtn").textContent = "Update Opportunity";
-
-  $("opTitle").value = item.title || "";
-  $("opOrganization").value = item.organization || "";
-  $("opCategory").value = item.category || "";
-  $("opDescription").value = item.description || "";
-  $("opEligibility").value = item.eligibility || "";
-  $("opCountry").value = item.country || "";
-  $("opRegion").value = item.region || "";
-  $("opLocation").value = item.location || "";
-  $("opDeadline").value = item.deadline || "";
-  $("opRemote").value = String(item.is_remote === true);
-  $("opApplicationType").value = item.application_type || "";
-  $("opUrl").value = item.application_url || "";
-  $("opStatus").value = item.status || "pending";
-
-  $("opportunityFormPanel").classList.remove("hidden");
-  $("opportunityFormPanel").scrollIntoView({behavior:"smooth"});
-}
-
-async function changeStatus(id, status) {
-  if (!confirm("Change opportunity status to " + status + "?")) return;
-
-  const { error } = await client.from("opportunities")
-    .update({status, updated_at:new Date().toISOString()})
-    .eq("id", id);
-
-  if (error) showMessage("Status update error: " + error.message);
-  else {
-    showMessage("Opportunity status updated.", true);
-    await loadOpportunities();
-  }
-}
-
-async function deleteOpportunity(id) {
-  if (!confirm("Are you sure you want to permanently delete this opportunity?")) return;
-
-  const { error } = await client.from("opportunities")
-    .delete()
-    .eq("id", id);
-
-  if (error) showMessage("Delete error: " + error.message);
-  else {
-    showMessage("Opportunity deleted.", true);
-    await loadOpportunities();
-  }
-}
-
-// FILTERS AND REFRESH
-[
-  "searchOpportunity",
-  "filterCategory",
-  "filterRegion",
-  "filterCountry",
-  "filterStatus",
-  "filterRemote"
-].forEach(id => {
-  $(id).addEventListener("input", renderOpportunities);
-  $(id).addEventListener("change", renderOpportunities);
-});
-
-$("refreshBtn").addEventListener("click", loadOpportunities);
-
-// LOGOUT
-logoutBtn.addEventListener("click", async () => {
-  const { error } = await client.auth.signOut();
-
-  if (error) showMessage("Logout error: " + error.message);
-  else {
-    showLogin();
-    showMessage("You have signed out.", true);
-  }
-});
-
-initialize();
-</script>
-</body>
-</html>
+    organization: $("opOrganization"
 
 
 
