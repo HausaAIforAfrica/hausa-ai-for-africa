@@ -14,6 +14,8 @@
   --orange:#B5541C;
   --gold:#F2B544;
   --cream:#FFF8F0;
+  --green:#19713a;
+  --red:#a12c18;
 }
 * {box-sizing:border-box}
 body {
@@ -25,75 +27,123 @@ body {
 header {
   background:var(--brown);
   color:white;
-  padding:20px;
+  padding:18px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
+  gap:10px;
 }
-main {
-  max-width:850px;
-  margin:35px auto;
-  padding:15px;
-}
+header h2 {font-size:20px;margin:0}
+main {max-width:1100px;margin:25px auto;padding:15px}
 .panel {
   background:white;
-  padding:25px;
+  padding:22px;
   border-radius:14px;
   box-shadow:0 3px 15px #3b1b0812;
   margin-bottom:20px;
 }
 .login {max-width:480px;margin:35px auto}
-input {
+input,select,textarea {
   display:block;
   width:100%;
-  padding:14px;
-  margin:12px 0;
+  padding:12px;
+  margin:9px 0 15px;
   border:1px solid #d8c9bd;
   border-radius:8px;
-  font-size:16px;
+  font-size:15px;
+  background:white;
+  color:var(--brown);
 }
+textarea {min-height:100px;resize:vertical}
+label {font-weight:bold;font-size:14px}
 button {
   background:var(--orange);
   color:white;
   border:0;
   border-radius:8px;
-  padding:13px 18px;
-  font-size:15px;
+  padding:12px 16px;
+  font-size:14px;
   font-weight:bold;
   cursor:pointer;
-  margin:5px 3px 5px 0;
+  margin:4px 3px 4px 0;
 }
 button:disabled {opacity:.6;cursor:not-allowed}
-.link {
-  background:transparent;
-  color:var(--orange);
-  padding:8px 0;
-}
+button.secondary {background:#765b49}
+button.green {background:var(--green)}
+button.red {background:#a12c18}
+.link {background:transparent;color:var(--orange);padding:8px 0}
 .hidden {display:none!important}
 #message {
   line-height:1.6;
   overflow-wrap:anywhere;
-  color:#a12c18;
+  color:var(--red);
+  margin:12px 0;
 }
-.success {color:#19713a!important}
+.success {color:var(--green)!important}
 .grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:15px;
+  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:12px;
 }
 .stat {
   background:white;
-  padding:20px;
+  padding:17px;
   border-radius:10px;
   border-left:5px solid var(--gold);
 }
-.stat h3 {font-size:15px}
+.stat h3 {font-size:14px;margin:0 0 10px}
 .stat strong {font-size:25px}
+.filters {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:8px;
+}
+.filters input,.filters select {margin:0}
+.table-wrap {overflow-x:auto}
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:850px;
+  font-size:14px;
+}
+th,td {
+  text-align:left;
+  padding:12px 9px;
+  border-bottom:1px solid #eee2d8;
+  vertical-align:top;
+}
+th {background:#fff3e5}
+td button {font-size:12px;padding:8px}
+.status {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:20px;
+  background:#eee;
+  font-size:12px;
+  font-weight:bold;
+}
+.status.published {background:#e3f5e8;color:#19713a}
+.status.pending {background:#fff1d4;color:#805400}
+.status.closed {background:#fbe5e1;color:#a12c18}
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 14px;
+}
+.full {grid-column:1/-1}
+.actions {display:flex;flex-wrap:wrap;gap:5px}
+.small {font-size:13px;color:#765b49}
 footer {
   text-align:center;
   padding:25px;
   color:#765b49;
+}
+@media(max-width:600px) {
+  .form-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  header h2 {font-size:17px}
+  .panel {padding:16px}
 }
 </style>
 </head>
@@ -110,55 +160,41 @@ footer {
 <section id="loginSection" class="panel login">
   <h2>Admin Login</h2>
   <p>Sign in with your administrator account.</p>
-
   <form id="loginForm">
-    <input id="email" type="email"
-      placeholder="Admin email" autocomplete="username" required>
-    <input id="password" type="password"
-      placeholder="Password" autocomplete="current-password" required>
+    <input id="email" type="email" placeholder="Admin email"
+      autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password"
+      autocomplete="current-password" required>
     <button id="loginBtn" type="submit">Sign In</button>
   </form>
-
-  <button id="forgotBtn" class="link" type="button">
-    Forgot Password?
-  </button>
+  <button id="forgotBtn" class="link" type="button">Forgot Password?</button>
 </section>
 
 <section id="forgotSection" class="panel login hidden">
   <h2>Reset Your Password</h2>
-  <p>Enter your registered email address.</p>
-
   <form id="forgotForm">
     <input id="resetEmail" type="email"
       placeholder="Your registered email" required>
     <button id="sendResetBtn" type="submit">Send Reset Link</button>
   </form>
-
-  <button id="backLoginBtn" class="link" type="button">
-    Back to Login
-  </button>
+  <button id="backLoginBtn" class="link" type="button">Back to Login</button>
 </section>
 
 <section id="newPasswordSection" class="panel login hidden">
   <h2>Create New Password</h2>
-  <p>Enter your new password below.</p>
-
   <form id="newPasswordForm">
     <input id="newPassword" type="password"
       placeholder="New password (minimum 8 characters)"
       minlength="8" autocomplete="new-password" required>
-
     <input id="confirmPassword" type="password"
       placeholder="Confirm new password"
       minlength="8" autocomplete="new-password" required>
-
-    <button id="savePasswordBtn" type="submit">
-      Save New Password
-    </button>
+    <button id="savePasswordBtn" type="submit">Save New Password</button>
   </form>
 </section>
 
 <section id="dashboard" class="hidden">
+
   <div class="panel">
     <h2>Welcome to Admin Dashboard</h2>
     <p>You are signed in as an administrator.</p>
@@ -166,19 +202,201 @@ footer {
   </div>
 
   <h2>Platform Overview</h2>
-
   <div class="grid">
-    <div class="stat"><h3>Users</h3><strong>—</strong></div>
-    <div class="stat"><h3>Opportunities</h3><strong>—</strong></div>
-    <div class="stat"><h3>Community Requests</h3><strong>—</strong></div>
-    <div class="stat"><h3>Education Questions</h3><strong>—</strong></div>
-    <div class="stat"><h3>Business Requests</h3><strong>—</strong></div>
-    <div class="stat"><h3>Feedback</h3><strong>—</strong></div>
+    <div class="stat"><h3>Opportunities</h3><strong id="statOpportunities">—</strong></div>
+    <div class="stat"><h3>Published</h3><strong id="statPublished">—</strong></div>
+    <div class="stat"><h3>Pending</h3><strong id="statPending">—</strong></div>
+    <div class="stat"><h3>Closed</h3><strong id="statClosed">—</strong></div>
   </div>
 
-  <div class="panel">
-    <h2>Management Modules</h2>
-    <p>Opportunities Management — Coming next</p>
+  <section class="panel" id="opportunitiesPanel">
+    <h2>🌍 Opportunities Management</h2>
+    <p class="small">Manage jobs, scholarships, grants, internships, training and volunteer opportunities worldwide.</p>
+
+    <button id="addOpportunityBtn" type="button">+ Add Opportunity</button>
+    <button id="refreshBtn" class="secondary" type="button">Refresh List</button>
+
+    <div id="opportunityFormPanel" class="hidden">
+      <hr>
+      <h3 id="formHeading">Add New Opportunity</h3>
+
+      <form id="opportunityForm">
+        <div class="form-grid">
+
+          <div class="full">
+            <label for="opTitle">Opportunity Title *</label>
+            <input id="opTitle" required maxlength="250"
+              placeholder="Example: Global AI Research Fellowship">
+          </div>
+
+          <div>
+            <label for="opOrganization">Organization *</label>
+            <input id="opOrganization" required maxlength="200"
+              placeholder="Organization name">
+          </div>
+
+          <div>
+            <label for="opCategory">Category *</label>
+            <select id="opCategory" required>
+              <option value="">Select category</option>
+              <option>Jobs</option>
+              <option>Scholarships</option>
+              <option>Grants</option>
+              <option>Internships</option>
+              <option>Training</option>
+              <option>Volunteer</option>
+              <option>Fellowships</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="opDescription">Description *</label>
+            <textarea id="opDescription" required
+              placeholder="Describe this opportunity"></textarea>
+          </div>
+
+          <div class="full">
+            <label for="opEligibility">Eligibility</label>
+            <textarea id="opEligibility"
+              placeholder="Who can apply?"></textarea>
+          </div>
+
+          <div>
+            <label for="opCountry">Country</label>
+            <input id="opCountry" placeholder="Example: Nigeria">
+          </div>
+
+          <div>
+            <label for="opRegion">Region</label>
+            <select id="opRegion">
+              <option value="">Select region</option>
+              <option>Africa</option>
+              <option>Asia</option>
+              <option>Europe</option>
+              <option>North America</option>
+              <option>South America</option>
+              <option>Oceania</option>
+              <option>Middle East</option>
+              <option>Worldwide</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="opLocation">Location</label>
+            <input id="opLocation"
+              placeholder="City, country or worldwide">
+          </div>
+
+          <div>
+            <label for="opDeadline">Application Deadline</label>
+            <input id="opDeadline" type="date">
+          </div>
+
+          <div>
+            <label for="opRemote">Remote Opportunity?</label>
+            <select id="opRemote">
+              <option value="false">No / Not specified</option>
+              <option value="true">Yes, remote</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="opApplicationType">Application Type</label>
+            <select id="opApplicationType">
+              <option value="">Select type</option>
+              <option>Online</option>
+              <option>In-person</option>
+              <option>Hybrid</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="opUrl">Application URL</label>
+            <input id="opUrl" type="url"
+              placeholder="https://example.com/apply">
+          </div>
+
+          <div class="full">
+            <label for="opStatus">Status</label>
+            <select id="opStatus">
+              <option value="pending">Pending</option>
+              <option value="published">Published</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button id="saveOpportunityBtn" type="submit">Save Opportunity</button>
+        <button id="cancelFormBtn" type="button" class="secondary">Cancel</button>
+      </form>
+    </div>
+
+    <hr>
+
+    <h3>Search and Filter</h3>
+    <div class="filters">
+      <input id="searchOpportunity" placeholder="Search title or organization">
+      <select id="filterCategory">
+        <option value="">All categories</option>
+        <option>Jobs</option>
+        <option>Scholarships</option>
+        <option>Grants</option>
+        <option>Internships</option>
+        <option>Training</option>
+        <option>Volunteer</option>
+        <option>Fellowships</option>
+        <option>Other</option>
+      </select>
+      <select id="filterRegion">
+        <option value="">All regions</option>
+        <option>Africa</option>
+        <option>Asia</option>
+        <option>Europe</option>
+        <option>North America</option>
+        <option>South America</option>
+        <option>Oceania</option>
+        <option>Middle East</option>
+        <option>Worldwide</option>
+      </select>
+      <input id="filterCountry" placeholder="Filter by country">
+      <select id="filterStatus">
+        <option value="">All statuses</option>
+        <option value="published">Published</option>
+        <option value="pending">Pending</option>
+        <option value="closed">Closed</option>
+      </select>
+      <select id="filterRemote">
+        <option value="">Remote and onsite</option>
+        <option value="true">Remote only</option>
+        <option value="false">Not remote</option>
+      </select>
+    </div>
+
+    <p id="listMessage" class="small" aria-live="polite"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title / Organization</th>
+            <th>Category</th>
+            <th>Country / Region</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="opportunitiesBody">
+          <tr><td colspan="6">Loading opportunities...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Other Management Modules</h2>
     <p>Community Requests — Coming next</p>
     <p>Education Questions — Coming next</p>
     <p>Business Requests — Coming next</p>
@@ -186,11 +404,10 @@ footer {
     <p>Language Management — Coming next</p>
     <p>Platform Settings — Coming next</p>
     <p>Reports and Feedback — Coming next</p>
-  </div>
+  </section>
 </section>
 
 <p id="message" role="status" aria-live="polite"></p>
-
 </main>
 
 <footer>
@@ -199,11 +416,8 @@ AI for Every African, in Every Language.
 </footer>
 
 <script>
-const SUPABASE_URL =
-  "https://murdlrtmyzauzizzojra.supabase.co";
-
-const SUPABASE_ANON_KEY =
-  "sb_publishable_RJrANrv_vcLuVcSzDEUr0g_CD3s_PFV";
+const SUPABASE_URL = "https://murdlrtmyzauzizzojra.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_RJrANrv_vcLuVcSzDEUr0g_CD3s_PFV";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -218,15 +432,16 @@ const client = window.supabase.createClient(
   }
 );
 
-const loginSection = document.getElementById("loginSection");
-const forgotSection = document.getElementById("forgotSection");
-const newPasswordSection = document.getElementById("newPasswordSection");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
-const logoutBtn = document.getElementById("logoutBtn");
+const $ = id => document.getElementById(id);
+const loginSection = $("loginSection");
+const forgotSection = $("forgotSection");
+const newPasswordSection = $("newPasswordSection");
+const dashboard = $("dashboard");
+const logoutBtn = $("logoutBtn");
+const message = $("message");
 
-let recoveryMode = false;
-let initializing = true;
+let editingId = null;
+let opportunities = [];
 
 function showMessage(text, success = false) {
   message.textContent = text;
@@ -249,13 +464,11 @@ function showLogin() {
 function showForgot() {
   hideAll();
   forgotSection.classList.remove("hidden");
-  document.getElementById("resetEmail").value =
-    document.getElementById("email").value.trim();
+  $("resetEmail").value = $("email").value.trim();
   showMessage("");
 }
 
 function showNewPassword() {
-  recoveryMode = true;
   hideAll();
   newPasswordSection.classList.remove("hidden");
   showMessage("Recovery verified. Enter your new password.", true);
@@ -272,142 +485,100 @@ async function checkAdmin(session) {
   if (error || data !== true) {
     await client.auth.signOut();
     showLogin();
-    showMessage(
-      "Administrator verification failed: " +
-      (error ? error.message : "Access denied.")
-    );
+    showMessage("Administrator verification failed: " +
+      (error ? error.message : "Access denied."));
     return;
   }
 
   hideAll();
   dashboard.classList.remove("hidden");
   logoutBtn.classList.remove("hidden");
-
-  document.getElementById("adminEmail").textContent =
-    "Signed in as: " + session.user.email;
-
+  $("adminEmail").textContent = "Signed in as: " + session.user.email;
   showMessage("");
+  await loadOpportunities();
 }
 
-// AUTH STATE LISTENER
-client.auth.onAuthStateChange(async (event, session) => {
+client.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
     showNewPassword();
   }
 });
 
 // LOGIN
-document.getElementById("loginForm").addEventListener(
-  "submit", async (event) => {
-    event.preventDefault();
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("loginBtn");
+  button.disabled = true;
+  button.textContent = "Signing in...";
 
-    const button = document.getElementById("loginBtn");
-    button.disabled = true;
-    button.textContent = "Signing in...";
+  const { data, error } = await client.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+  if (error) showMessage("Login error: " + error.message);
+  else await checkAdmin(data.session);
 
-    const { data, error } = await client.auth.signInWithPassword({
-      email,
-      password
-    });
+  button.disabled = false;
+  button.textContent = "Sign In";
+});
 
-    if (error) {
-      showMessage("Login error: " + error.message);
-    } else {
-      await checkAdmin(data.session);
-    }
+$("forgotBtn").addEventListener("click", showForgot);
+$("backLoginBtn").addEventListener("click", showLogin);
 
-    button.disabled = false;
-    button.textContent = "Sign In";
-  }
-);
+// PASSWORD RECOVERY
+$("forgotForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("sendResetBtn");
+  button.disabled = true;
+  button.textContent = "Sending...";
 
-// FORGOT PASSWORD
-document.getElementById("forgotBtn").addEventListener("click", showForgot);
-document.getElementById("backLoginBtn").addEventListener("click", showLogin);
+  const { error } = await client.auth.resetPasswordForEmail(
+    $("resetEmail").value.trim(),
+    { redirectTo: window.location.origin + "/admin.html" }
+  );
 
-// SEND RESET EMAIL
-document.getElementById("forgotForm").addEventListener(
-  "submit", async (event) => {
-    event.preventDefault();
+  if (error) showMessage("Reset error: " + error.message);
+  else showMessage("Reset email sent. Check your inbox and spam folder.", true);
 
-    const button = document.getElementById("sendResetBtn");
-    const email = document.getElementById("resetEmail").value.trim();
+  button.disabled = false;
+  button.textContent = "Send Reset Link";
+});
 
-    button.disabled = true;
-    button.textContent = "Sending...";
-
-    const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + "/admin.html"
-    });
-
-    if (error) {
-      showMessage("Reset error: " + error.message);
-    } else {
-      showMessage(
-        "Reset email sent. Check your inbox and spam folder.",
-        true
-      );
-    }
-
-    button.disabled = false;
-    button.textContent = "Send Reset Link";
-  }
-);
-
-// HANDLE PKCE RECOVERY CODE
+// RECOVERY LINK
 async function initialize() {
   const url = new URL(window.location.href);
   const code = url.searchParams.get("code");
-  const hashParams = new URLSearchParams(
-    url.hash.replace(/^#/, "")
-  );
-
-  const hashError = hashParams.get("error_description") ||
-                    hashParams.get("error");
+  const hashParams = new URLSearchParams(url.hash.replace(/^#/, ""));
+  const hashError = hashParams.get("error_description") || hashParams.get("error");
 
   if (hashError) {
     showLogin();
-    showMessage(
-      "Recovery link error: " +
-      hashError.replace(/\+/g, " ")
-    );
+    showMessage("Recovery link error: " + hashError);
     return;
   }
 
   if (code) {
-    showMessage("Verifying password recovery link...", true);
-
-    const { data, error } =
-      await client.auth.exchangeCodeForSession(code);
+    showMessage("Verifying recovery link...", true);
+    const { error } = await client.auth.exchangeCodeForSession(code);
 
     if (error) {
       showLogin();
-      showMessage(
-        "Recovery verification failed: " + error.message
-      );
+      showMessage("Recovery verification failed: " + error.message);
       return;
     }
 
-    window.history.replaceState(
-      {},
-      document.title,
-      window.location.pathname
-    );
-
+    window.history.replaceState({}, document.title, window.location.pathname);
     showNewPassword();
     return;
   }
 
-  // Support implicit-flow recovery links if Supabase returns tokens in hash.
   const accessToken = hashParams.get("access_token");
   const refreshToken = hashParams.get("refresh_token");
   const hashType = hashParams.get("type");
 
   if (accessToken && refreshToken && hashType === "recovery") {
-    const { data, error } = await client.auth.setSession({
+    const { error } = await client.auth.setSession({
       access_token: accessToken,
       refresh_token: refreshToken
     });
@@ -418,12 +589,7 @@ async function initialize() {
       return;
     }
 
-    window.history.replaceState(
-      {},
-      document.title,
-      window.location.pathname
-    );
-
+    window.history.replaceState({}, document.title, window.location.pathname);
     showNewPassword();
     return;
   }
@@ -433,10 +599,7 @@ async function initialize() {
   if (error) {
     showLogin();
     showMessage("Session error: " + error.message);
-    return;
-  }
-
-  if (data.session) {
+  } else if (data.session) {
     await checkAdmin(data.session);
   } else {
     showLogin();
@@ -444,65 +607,321 @@ async function initialize() {
 }
 
 // SAVE NEW PASSWORD
-document.getElementById("newPasswordForm").addEventListener(
-  "submit", async (event) => {
-    event.preventDefault();
+$("newPasswordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const password = $("newPassword").value;
+  const confirm = $("confirmPassword").value;
 
-    const password = document.getElementById("newPassword").value;
-    const confirm = document.getElementById("confirmPassword").value;
-
-    if (password.length < 8) {
-      showMessage("Password must contain at least 8 characters.");
-      return;
-    }
-
-    if (password !== confirm) {
-      showMessage("The two passwords do not match.");
-      return;
-    }
-
-    const button = document.getElementById("savePasswordBtn");
-    button.disabled = true;
-    button.textContent = "Saving...";
-
-    const { error } = await client.auth.updateUser({
-      password: password
-    });
-
-    if (error) {
-      showMessage("Password update error: " + error.message);
-    } else {
-      recoveryMode = false;
-
-      await client.auth.signOut();
-
-      document.getElementById("newPasswordForm").reset();
-
-      window.history.replaceState(
-        {},
-        document.title,
-        window.location.pathname
-      );
-
-      showLogin();
-      showMessage(
-        "Password updated successfully. Sign in with your new password.",
-        true
-      );
-    }
-
-    button.disabled = false;
-    button.textContent = "Save New Password";
+  if (password.length < 8) {
+    showMessage("Password must contain at least 8 characters.");
+    return;
   }
-);
+  if (password !== confirm) {
+    showMessage("The two passwords do not match.");
+    return;
+  }
+
+  const button = $("savePasswordBtn");
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  const { error } = await client.auth.updateUser({ password });
+
+  if (error) {
+    showMessage("Password update error: " + error.message);
+  } else {
+    await client.auth.signOut();
+    $("newPasswordForm").reset();
+    window.history.replaceState({}, document.title, window.location.pathname);
+    showLogin();
+    showMessage("Password updated. Sign in with your new password.", true);
+  }
+
+  button.disabled = false;
+  button.textContent = "Save New Password";
+});
+
+// OPPORTUNITY FORM
+function resetOpportunityForm() {
+  editingId = null;
+  $("opportunityForm").reset();
+  $("formHeading").textContent = "Add New Opportunity";
+  $("saveOpportunityBtn").textContent = "Save Opportunity";
+  $("opportunityFormPanel").classList.add("hidden");
+}
+
+$("addOpportunityBtn").addEventListener("click", () => {
+  resetOpportunityForm();
+  $("opportunityFormPanel").classList.remove("hidden");
+  $("formHeading").textContent = "Add New Opportunity";
+  $("opportunityFormPanel").scrollIntoView({behavior:"smooth"});
+});
+
+$("cancelFormBtn").addEventListener("click", resetOpportunityForm);
+
+function formData() {
+  const url = $("opUrl").value.trim();
+
+  if (url && !/^https?:\/\//i.test(url)) {
+    throw new Error("Application URL must begin with https:// or http://");
+  }
+
+  return {
+    title: $("opTitle").value.trim(),
+    organization: $("opOrganization").value.trim(),
+    category: $("opCategory").value,
+    description: $("opDescription").value.trim(),
+    eligibility: $("opEligibility").value.trim() || null,
+    country: $("opCountry").value.trim() || null,
+    region: $("opRegion").value || null,
+    location: $("opLocation").value.trim() || null,
+    deadline: $("opDeadline").value || null,
+    is_remote: $("opRemote").value === "true",
+    application_type: $("opApplicationType").value || null,
+    application_url: url || null,
+    status: $("opStatus").value,
+    updated_at: new Date().toISOString()
+  };
+}
+
+$("opportunityForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("saveOpportunityBtn");
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const record = formData();
+    let result;
+
+    if (editingId) {
+      result = await client.from("opportunities")
+        .update(record)
+        .eq("id", editingId);
+    } else {
+      result = await client.from("opportunities")
+        .insert(record);
+    }
+
+    if (result.error) throw result.error;
+
+    showMessage(
+      editingId ? "Opportunity updated successfully." : "Opportunity added successfully.",
+      true
+    );
+
+    resetOpportunityForm();
+    await loadOpportunities();
+  } catch (error) {
+    showMessage("Save error: " + error.message);
+  }
+
+  button.disabled = false;
+  button.textContent = editingId ? "Update Opportunity" : "Save Opportunity";
+});
+
+// LOAD OPPORTUNITIES
+async function loadOpportunities() {
+  $("listMessage").textContent = "Loading opportunities...";
+  $("opportunitiesBody").innerHTML =
+    '<tr><td colspan="6">Loading...</td></tr>';
+
+  const { data, error } = await client
+    .from("opportunities")
+    .select("*")
+    .order("created_at", {ascending:false});
+
+  if (error) {
+    $("listMessage").textContent = "Could not load opportunities: " + error.message;
+    $("opportunitiesBody").innerHTML =
+      '<tr><td colspan="6">Unable to load records.</td></tr>';
+    return;
+  }
+
+  opportunities = data || [];
+  updateStats();
+  renderOpportunities();
+}
+
+function updateStats() {
+  $("statOpportunities").textContent = opportunities.length;
+  $("statPublished").textContent =
+    opportunities.filter(x => x.status === "published").length;
+  $("statPending").textContent =
+    opportunities.filter(x => x.status === "pending").length;
+  $("statClosed").textContent =
+    opportunities.filter(x => x.status === "closed").length;
+}
+
+function addCell(row, text) {
+  const cell = document.createElement("td");
+  cell.textContent = text || "—";
+  row.appendChild(cell);
+  return cell;
+}
+
+function renderOpportunities() {
+  const search = $("searchOpportunity").value.toLowerCase().trim();
+  const category = $("filterCategory").value;
+  const region = $("filterRegion").value;
+  const country = $("filterCountry").value.toLowerCase().trim();
+  const status = $("filterStatus").value;
+  const remote = $("filterRemote").value;
+
+  const filtered = opportunities.filter(item => {
+    const searchMatch = !search ||
+      (item.title || "").toLowerCase().includes(search) ||
+      (item.organization || "").toLowerCase().includes(search);
+
+    return searchMatch &&
+      (!category || item.category === category) &&
+      (!region || item.region === region) &&
+      (!country || (item.country || "").toLowerCase().includes(country)) &&
+      (!status || item.status === status) &&
+      (remote === "" || String(item.is_remote) === remote);
+  });
+
+  const body = $("opportunitiesBody");
+  body.replaceChildren();
+
+  $("listMessage").textContent =
+    filtered.length + " opportunity record(s) shown.";
+
+  if (!filtered.length) {
+    const row = document.createElement("tr");
+    const cell = addCell(row, "No opportunities found.");
+    cell.colSpan = 6;
+    body.appendChild(row);
+    return;
+  }
+
+  filtered.forEach(item => {
+    const row = document.createElement("tr");
+
+    const titleCell = addCell(row, item.title);
+    const org = document.createElement("div");
+    org.className = "small";
+    org.textContent = item.organization || "";
+    titleCell.appendChild(org);
+
+    addCell(row, item.category);
+    addCell(row, [item.country, item.region].filter(Boolean).join(" / "));
+    addCell(row, item.deadline || "No deadline");
+
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "status " + (item.status || "pending");
+    badge.textContent = item.status || "pending";
+    statusCell.appendChild(badge);
+    row.appendChild(statusCell);
+
+    const actions = document.createElement("td");
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", () => editOpportunity(item.id));
+    actions.appendChild(editBtn);
+
+    const publishBtn = document.createElement("button");
+    publishBtn.className = "green";
+    publishBtn.textContent =
+      item.status === "published" ? "Set Pending" : "Publish";
+    publishBtn.addEventListener("click", () =>
+      changeStatus(item.id, item.status === "published" ? "pending" : "published")
+    );
+    actions.appendChild(publishBtn);
+
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "secondary";
+    closeBtn.textContent = "Close";
+    closeBtn.addEventListener("click", () => changeStatus(item.id, "closed"));
+    actions.appendChild(closeBtn);
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "red";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => deleteOpportunity(item.id));
+    actions.appendChild(deleteBtn);
+
+    row.appendChild(actions);
+    body.appendChild(row);
+  });
+}
+
+function editOpportunity(id) {
+  const item = opportunities.find(x => x.id === id);
+  if (!item) return;
+
+  editingId = id;
+  $("formHeading").textContent = "Edit Opportunity";
+  $("saveOpportunityBtn").textContent = "Update Opportunity";
+
+  $("opTitle").value = item.title || "";
+  $("opOrganization").value = item.organization || "";
+  $("opCategory").value = item.category || "";
+  $("opDescription").value = item.description || "";
+  $("opEligibility").value = item.eligibility || "";
+  $("opCountry").value = item.country || "";
+  $("opRegion").value = item.region || "";
+  $("opLocation").value = item.location || "";
+  $("opDeadline").value = item.deadline || "";
+  $("opRemote").value = String(item.is_remote === true);
+  $("opApplicationType").value = item.application_type || "";
+  $("opUrl").value = item.application_url || "";
+  $("opStatus").value = item.status || "pending";
+
+  $("opportunityFormPanel").classList.remove("hidden");
+  $("opportunityFormPanel").scrollIntoView({behavior:"smooth"});
+}
+
+async function changeStatus(id, status) {
+  if (!confirm("Change opportunity status to " + status + "?")) return;
+
+  const { error } = await client.from("opportunities")
+    .update({status, updated_at:new Date().toISOString()})
+    .eq("id", id);
+
+  if (error) showMessage("Status update error: " + error.message);
+  else {
+    showMessage("Opportunity status updated.", true);
+    await loadOpportunities();
+  }
+}
+
+async function deleteOpportunity(id) {
+  if (!confirm("Are you sure you want to permanently delete this opportunity?")) return;
+
+  const { error } = await client.from("opportunities")
+    .delete()
+    .eq("id", id);
+
+  if (error) showMessage("Delete error: " + error.message);
+  else {
+    showMessage("Opportunity deleted.", true);
+    await loadOpportunities();
+  }
+}
+
+// FILTERS AND REFRESH
+[
+  "searchOpportunity",
+  "filterCategory",
+  "filterRegion",
+  "filterCountry",
+  "filterStatus",
+  "filterRemote"
+].forEach(id => {
+  $(id).addEventListener("input", renderOpportunities);
+  $(id).addEventListener("change", renderOpportunities);
+});
+
+$("refreshBtn").addEventListener("click", loadOpportunities);
 
 // LOGOUT
 logoutBtn.addEventListener("click", async () => {
   const { error } = await client.auth.signOut();
 
-  if (error) {
-    showMessage("Logout error: " + error.message);
-  } else {
+  if (error) showMessage("Logout error: " + error.message);
+  else {
     showLogin();
     showMessage("You have signed out.", true);
   }
@@ -510,9 +929,9 @@ logoutBtn.addEventListener("click", async () => {
 
 initialize();
 </script>
-
 </body>
-                         </html>
+</html>
+
 
 
 
