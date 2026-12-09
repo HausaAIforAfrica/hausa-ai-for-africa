@@ -4,11 +4,12 @@ export default async (request) => {
     "Content-Type": "application/json"
   };
 
-  const send = (status, data) =>
-    new Response(JSON.stringify(data), {
+  const send = (status, data) => {
+    return new Response(JSON.stringify(data), {
       status,
       headers
     });
+  };
 
   if (request.method !== "POST") {
     return send(405, {
@@ -17,8 +18,17 @@ export default async (request) => {
   }
 
   try {
-    const { subject, language, question } =
-      await request.json();
+    let body;
+
+    try {
+      body = await request.json();
+    } catch {
+      return send(400, {
+        error: "Invalid request data."
+      });
+    }
+
+    const { subject, language, question } = body;
 
     const allowedSubjects = [
       "Mathematics",
@@ -37,7 +47,7 @@ export default async (request) => {
     if (
       typeof question !== "string" ||
       !question.trim() ||
-      question.length > 3000
+      question.trim().length > 3000
     ) {
       return send(400, {
         error: "Enter a valid question (maximum 3000 characters)."
@@ -50,36 +60,49 @@ export default async (request) => {
       });
     }
 
-    const apiKey = process.env.OPENAI_API_KEY;
+    // Get API key from Netlify environment variables
+    const apiKey = Netlify.env.get("OPENAI_API_KEY");
 
     if (!apiKey) {
       return send(503, {
-        error: "AI service is not configured yet."
+        error: "AI service is not configured yet. Please add OPENAI_API_KEY in Netlify environment variables."
       });
     }
 
     const instructions = `
-You are the Education Assistant of Hausa AI for Africa.
+You are the Education Assistant of HAUSA AI FOR AFRICA.
 
-Your role is to help students learn and understand subjects.
+Your purpose is to help students learn, understand
+and improve their knowledge.
 
 Selected subject: ${subject}
-Answer language: ${language}
+Required answer language: ${language}
 
-Teach clearly and patiently.
-Explain difficult ideas step by step.
-For mathematics, show the working and explain each step.
-For science, explain concepts with simple examples.
-For English, help with grammar, vocabulary and writing.
-For computer studies, explain digital concepts accurately.
-For Hausa, use clear and correct Hausa.
+LANGUAGE:
+- If Hausa is selected, answer in clear and correct Hausa.
+- If English is selected, answer in clear English.
+- Do not switch languages unnecessarily.
 
-Encourage learning and understanding rather than simply
-giving answers. For active tests or exams, teach the
-underlying concept instead of supplying answers.
+TEACHING RULES:
+- Explain concepts clearly and patiently.
+- Break difficult topics into simple steps.
+- Use practical examples where helpful.
+- For Mathematics, show calculations step by step.
+- For Basic Science, explain scientific ideas accurately.
+- For English, support grammar, vocabulary and writing.
+- For Computer Studies, explain digital concepts clearly.
+- For Hausa Language, use correct Hausa expressions.
 
-Never invent facts. If you are unsure, say so.
-Use age-appropriate educational explanations.
+LEARNING AND SAFETY:
+- Encourage understanding, not just memorization.
+- For active tests and examinations, explain the concepts
+  and guide the student rather than providing answers
+  intended to bypass the assessment.
+- Keep explanations age-appropriate.
+- Never invent facts.
+- If you are unsure, clearly say so.
+
+Always provide a useful educational response.
 `;
 
     const aiResponse = await fetch(
@@ -105,12 +128,23 @@ Use age-appropriate educational explanations.
       console.error("Education API error:", result);
 
       return send(502, {
-        error: "The AI service could not process your question."
+        error: "The AI service could not process your question. Please try again."
+      });
+    }
+
+    const answer = result.output_text;
+
+    if (!answer || !answer.trim()) {
+      return send(502, {
+        error: "No answer was received. Please try again."
       });
     }
 
     return send(200, {
-      answer: result.output_text || "No answer was received."
+      success: true,
+      subject,
+      language,
+      answer: answer.trim()
     });
 
   } catch (error) {
@@ -121,3 +155,4 @@ Use age-appropriate educational explanations.
     });
   }
 };
+
